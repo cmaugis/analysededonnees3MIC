@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.433">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3MIC-Analyse de données - TP3 - ACP - Correction</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="floating nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./LogoINSAToulouse.jpg" alt="" class="navbar-logo">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">3MIC-Analyse de données</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./TP1-InitR-Sujet.html" rel="" target="">
+ <span class="menu-text">TP1</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./TP2-StatDescrip-Sujet.html" rel="" target="">
+ <span class="menu-text">TP2</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./TP3-ACP-Sujet.html" rel="" target="">
+ <span class="menu-text">TP3</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./TP4-Kmeans-Sujet.html" rel="" target="">
+ <span class="menu-text">TP4</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./TP5-CAH-DBSCAN-Sujet.html" rel="" target="">
+ <span class="menu-text">TP5</span></a>
+  </li>  
+</ul>
+            <div class="quarto-navbar-tools ms-auto">
+</div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#description-des-données" id="toc-description-des-données" class="nav-link active" data-scroll-target="#description-des-données"><span class="header-section-number">1</span> Description des données</a></li>
+  <li><a href="#acp-centrée" id="toc-acp-centrée" class="nav-link" data-scroll-target="#acp-centrée"><span class="header-section-number">2</span> ACP centrée</a>
+  <ul class="collapse">
+  <li><a href="#a-la-main" id="toc-a-la-main" class="nav-link" data-scroll-target="#a-la-main"><span class="header-section-number">2.1</span> A la main</a></li>
+  <li><a href="#avec-le-package-factominer" id="toc-avec-le-package-factominer" class="nav-link" data-scroll-target="#avec-le-package-factominer"><span class="header-section-number">2.2</span> Avec le package FactoMineR</a></li>
+  </ul></li>
+  <li><a href="#acp-centrée-réduite" id="toc-acp-centrée-réduite" class="nav-link" data-scroll-target="#acp-centrée-réduite"><span class="header-section-number">3</span> ACP centrée réduite</a>
+  <ul class="collapse">
+  <li><a href="#a-la-main-1" id="toc-a-la-main-1" class="nav-link" data-scroll-target="#a-la-main-1"><span class="header-section-number">3.1</span> A la main</a></li>
+  <li><a href="#avec-factominer" id="toc-avec-factominer" class="nav-link" data-scroll-target="#avec-factominer"><span class="header-section-number">3.2</span> Avec FactoMineR</a></li>
+  </ul></li>
+  <li><a href="#acp-sur-les-données-datagym3mic" id="toc-acp-sur-les-données-datagym3mic" class="nav-link" data-scroll-target="#acp-sur-les-données-datagym3mic"><span class="header-section-number">4</span> ACP sur les données DataGym3MIC</a></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">TP3 - ACP - Correction</h1>
+<p class="subtitle lead">3MIC - 2026-2027</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<section id="description-des-données" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Description des données</h1>
+<p>Les données étudiées dans ce TP ont été recueillies à Rennes dans <span class="math inline">\(112\)</span> stations durant l’été 2001. Les 13 variables observées sont :</p>
+<ul>
+<li>maxO3 : Maximum de concentration d’ozone observé sur la journée en <span class="math inline">\(\mu\)</span>gr/m3</li>
+<li>T9, T12, T15 : Température observée à 9, 12 et 15h</li>
+<li>Ne9, Ne12, Ne15 : Nébulosité observée à 9, 12 et 15h</li>
+<li>Vx9, Vx12, Vx15 : Composante E-O du vent à 9, 12 et 15h</li>
+<li>vent : orientation du vent à 12h</li>
+<li>pluie : occurrence ou non de précipitations</li>
+<li>maxO3v : Maximum de concentration d’ozone observé la veille</li>
+</ul>
+<p>On charge les données, on transforme les variables qualitatives <strong>pluie</strong> et <strong>vent</strong>, et on supprime la dernière variable que l’on n’utilisera pas dans ce TP.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-2_f14c685068ba5c7b04e75a799825a77a">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Ozone<span class="ot">&lt;-</span><span class="fu">read.table</span>(<span class="st">"Ozone.txt"</span>,<span class="at">header=</span>T)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Ozone<span class="sc">$</span>pluie<span class="ot">&lt;-</span><span class="fu">as.factor</span>(Ozone<span class="sc">$</span>pluie)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>Ozone<span class="sc">$</span>vent<span class="ot">&lt;-</span><span class="fu">as.factor</span>(Ozone<span class="sc">$</span>vent)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>Ozone<span class="ot">&lt;-</span>Ozone[,<span class="sc">-</span><span class="dv">11</span>]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(Ozone)   </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     maxO3              T9             T12             T15       
+ Min.   : 42.00   Min.   :11.30   Min.   :14.00   Min.   :14.90  
+ 1st Qu.: 70.75   1st Qu.:16.20   1st Qu.:18.60   1st Qu.:19.27  
+ Median : 81.50   Median :17.80   Median :20.55   Median :22.05  
+ Mean   : 90.30   Mean   :18.36   Mean   :21.53   Mean   :22.63  
+ 3rd Qu.:106.00   3rd Qu.:19.93   3rd Qu.:23.55   3rd Qu.:25.40  
+ Max.   :166.00   Max.   :27.00   Max.   :33.50   Max.   :35.50  
+      Ne9             Ne12            Ne15           Vx9         
+ Min.   :0.000   Min.   :0.000   Min.   :0.00   Min.   :-7.8785  
+ 1st Qu.:3.000   1st Qu.:4.000   1st Qu.:3.00   1st Qu.:-3.2765  
+ Median :6.000   Median :5.000   Median :5.00   Median :-0.8660  
+ Mean   :4.929   Mean   :5.018   Mean   :4.83   Mean   :-1.2143  
+ 3rd Qu.:7.000   3rd Qu.:7.000   3rd Qu.:7.00   3rd Qu.: 0.6946  
+ Max.   :8.000   Max.   :8.000   Max.   :8.00   Max.   : 5.1962  
+      Vx12             Vx15           vent      pluie   
+ Min.   :-7.878   Min.   :-9.000   Est  :10   Pluie:43  
+ 1st Qu.:-3.565   1st Qu.:-3.939   Nord :31   Sec  :69  
+ Median :-1.879   Median :-1.550   Ouest:50             
+ Mean   :-1.611   Mean   :-1.691   Sud  :21             
+ 3rd Qu.: 0.000   3rd Qu.: 0.000                        
+ Max.   : 6.578   Max.   : 5.000                        </code></pre>
+</div>
+</div>
+<p>Ainsi on a un jeu de données composé de <span class="math inline">\(n=112\)</span> individus et <span class="math inline">\(p=12\)</span> variables.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-3_8fe023fa5dd89dcf00aa18d0f224ce0b">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(Ozone)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 112  12</code></pre>
+</div>
+</div>
+<p><strong>Question :</strong> Pour vous familiariser avec le jeu de données, quelques statistiques descriptives ont été programmées. Commentez les résultats.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-4_3a30d02c51abf2ac62f7dfef1fcfcde9">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">melt</span>(Ozone[,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">11</span>,<span class="dv">12</span>)]),<span class="fu">aes</span>(<span class="at">x=</span>variable,<span class="at">y=</span>value))<span class="sc">+</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>g1<span class="ot">&lt;-</span><span class="fu">ggplot</span>(Ozone,<span class="fu">aes</span>(<span class="at">x=</span>maxO3))<span class="sc">+</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>()</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>g2<span class="ot">&lt;-</span><span class="fu">ggplot</span>(<span class="fu">melt</span>(Ozone[,<span class="fu">c</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>)]),<span class="fu">aes</span>(<span class="at">x=</span>value,<span class="at">color=</span>variable))<span class="sc">+</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>()</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>g3<span class="ot">&lt;-</span><span class="fu">ggplot</span>(<span class="fu">melt</span>(Ozone[,<span class="fu">c</span>(<span class="dv">5</span><span class="sc">:</span><span class="dv">7</span>)]),<span class="fu">aes</span>(<span class="at">x=</span>value,<span class="at">color=</span>variable))<span class="sc">+</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>()</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>g4<span class="ot">&lt;-</span><span class="fu">ggplot</span>(<span class="fu">melt</span>(Ozone[,<span class="fu">c</span>(<span class="dv">8</span><span class="sc">:</span><span class="dv">10</span>)]),<span class="fu">aes</span>(<span class="at">x=</span>value,<span class="at">color=</span>variable))<span class="sc">+</span>   <span class="fu">geom_density</span>()</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(g1,g2,g3,g4,<span class="at">ncol=</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-4-2.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(Ozone, <span class="fu">aes</span>(<span class="at">x =</span> pluie)) <span class="sc">+</span>  </span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="fu">aes</span>(<span class="at">y =</span> (..count..)<span class="sc">/</span><span class="fu">sum</span>(..count..)))<span class="sc">+</span><span class="fu">ylab</span>(<span class="st">""</span>)<span class="sc">+</span><span class="fu">ggtitle</span>(<span class="st">"Frequences"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-4-3.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>quan <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(<span class="fu">table</span>(Ozone<span class="sc">$</span>vent))<span class="sc">/</span><span class="fu">nrow</span>(Ozone)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">group =</span> <span class="fu">levels</span>(Ozone<span class="sc">$</span>vent),<span class="at">value =</span> quan)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df, <span class="fu">aes</span>(<span class="at">x=</span><span class="st">""</span>, <span class="at">y=</span>value, <span class="at">fill=</span>group))<span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">width =</span> <span class="dv">1</span>, <span class="at">stat =</span> <span class="st">"identity"</span>)<span class="sc">+</span> </span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_polar</span>(<span class="st">"y"</span>, <span class="at">start=</span><span class="dv">0</span>)<span class="sc">+</span> </span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"bottom"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-4-4.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<p><strong>Question :</strong> Représentez graphiquement les corrélations des variables quantitatives (vous pourrez utiliser la fonction <code>corrplot()</code>). Quelles sont les variables linéairement corrélées (ou non) ?</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-5_bdb0755f481327025cf340a5895a0a80">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-6_065b210dc61d14d3261213c3d6b7d941">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">corrplot</span>(<span class="fu">cor</span>(Ozone[,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">11</span>,<span class="dv">12</span>)]),<span class="at">method=</span><span class="st">"ellipse"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="acp-centrée" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> ACP centrée</h1>
+<p>Dans cette section, on décide de faire une analyse en composantes principales (ACP) sur les données centrées. A l’aide de la fonction <code>scale()</code>, centrez les données. Vérifiez que les variables sont bien centrées avec <code>apply(...,2,mean)</code>.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-7_e85d30980e33416a4da1683e1dd14e6a">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>OzoneC<span class="ot">&lt;-</span><span class="fu">scale</span>(...) <span class="co"># A COMPLETER</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(OzoneC,<span class="dv">2</span>,mean)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-8_9ca66b49761038f4a8d71f912962454c">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>OzoneC<span class="ot">&lt;-</span><span class="fu">scale</span>(Ozone[,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">11</span>,<span class="dv">12</span>)],<span class="at">center=</span><span class="cn">TRUE</span>,<span class="at">scale=</span><span class="cn">FALSE</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(OzoneC,<span class="dv">2</span>,mean)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        maxO3            T9           T12           T15           Ne9 
+-4.314009e-15 -1.649474e-15 -1.030921e-15  1.053126e-14 -2.815208e-16 
+         Ne12          Ne15           Vx9          Vx12          Vx15 
+-1.586033e-16  1.586033e-17 -1.229175e-16  2.646692e-16 -3.727177e-16 </code></pre>
+</div>
+</div>
+</div>
+</div>
+<section id="a-la-main" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="a-la-main"><span class="header-section-number">2.1</span> A la main</h2>
+<p><strong>Question </strong>: A l’aide de la fonction <code>diag()</code>, créez la matrice de poids <span class="math inline">\(W=\frac 1 n I_n\)</span> et la métrique <span class="math inline">\(M=I_p\)</span>.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-9_246a5e90e0f363fa26a8488536400666">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>n<span class="ot">&lt;-</span><span class="fu">nrow</span>(OzoneC)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>p<span class="ot">&lt;-</span><span class="fu">ncol</span>(OzoneC)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>W<span class="ot">&lt;-</span> ...</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>M<span class="ot">&lt;-</span> ...</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-10_607591ee8cba0f45e7f90f3f01cd819b">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>n<span class="ot">&lt;-</span><span class="fu">nrow</span>(OzoneC)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>p<span class="ot">&lt;-</span><span class="fu">ncol</span>(OzoneC)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>W<span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="dv">1</span><span class="sc">/</span>n,<span class="at">nrow=</span>n)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>M<span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="dv">1</span>,p)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> Quelle matrice cherche-t-on à diagonaliser dans ce cadre en ACP ? Programmez cette matrice (rappelons que la multiplication matricielle est <code>%*%</code>) et diagonalisez-la à l’aide de la fonction <code>eigen()</code>.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-11_57c4e144a368e3d3e08aa0b2d74d5897">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>Gamma<span class="ot">&lt;-</span> .... </span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>A<span class="ot">&lt;-</span><span class="fu">eigen</span>(...)  </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-12_eda393be2f08a859190bbabbf3d6e052">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>Gamma<span class="ot">&lt;-</span><span class="fu">t</span>(OzoneC)<span class="sc">%*%</span>W<span class="sc">%*%</span>OzoneC    <span class="co">#(n-1)*cov(OzoneC)/n   </span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>A<span class="ot">&lt;-</span><span class="fu">eigen</span>(Gamma<span class="sc">%*%</span>M)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> Que représentent les valeurs propres (<code>A$values</code>) dans ce cas ? Que représente la somme de ces valeurs propres ? Vérifiez numériquement.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-13_3cbb80319842d11e8b1de59c90a43bfe">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-14_5986ec07abde558880fdb017b7c38a06">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>A<span class="sc">$</span>values</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 825.6179071  16.9181147  16.2447331   5.1530123   3.0845093   2.3463320
+ [7]   1.3545802   1.2006745   0.9444947   0.4324259</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(A<span class="sc">$</span>values)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 873.2968</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>Inertie<span class="ot">=</span><span class="fu">sum</span>(OzoneC<span class="sc">^</span><span class="dv">2</span>)<span class="sc">/</span>n</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>Inertie</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 873.2968</code></pre>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> Calculez les pourcentages (cumulés ou non) d’inertie portés par chaque axe. Combien de composantes principales décidez-vous de retenir ? Vous pouvez vous aider des fonctions <code>sum()</code> et <code>cumsum()</code>.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-15_8f1deecdde505e696c703895589bbf02">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-16_b1e05d28e5707c9653883d0c145de253">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>A<span class="sc">$</span>values<span class="sc">/</span><span class="fu">sum</span>(A<span class="sc">$</span>values)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 0.9454035814 0.0193726978 0.0186016179 0.0059006427 0.0035320287
+ [6] 0.0026867521 0.0015511110 0.0013748756 0.0010815278 0.0004951649</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cumsum</span>(A<span class="sc">$</span>values)<span class="sc">/</span><span class="fu">sum</span>(A<span class="sc">$</span>values)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 0.9454036 0.9647763 0.9833779 0.9892785 0.9928106 0.9954973 0.9970484
+ [8] 0.9984233 0.9995048 1.0000000</code></pre>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> Que représentent les vecteurs propres (<code>A$vectors</code>) ? Construisez la matrice <span class="math inline">\(C\)</span> des composantes principales et vérifiez que la matrice <span class="math inline">\(C\)</span> est de dimension <span class="math inline">\(n\times p\)</span>. Que représentent les coordonnées de la première colonne de <span class="math inline">\(C\)</span> ?</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-17_95921466a96a949b9a8abdb7e896d651">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-18_197a02eba3e3762356773a8c856d1d5f">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>OzoneC<span class="sc">%*%</span>A<span class="sc">$</span>vectors</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                [,1]          [,2]       [,3]         [,4]        [,5]
+20010601  -4.1947882   3.819897442  3.9250961 -0.195957695 -1.83918611
+20010602  -9.5681793   4.880817522 -0.8169642  1.435734440 -2.73037278
+20010603   1.2306969   2.123344220  8.0941021  1.044204371 -0.11904863
+20010604  23.6164329   2.591704099  5.7680297  6.003250470  0.77686575
+20010605   2.6012291   5.518836002 -1.7268518 -2.554469231  1.75879902
+20010606 -11.5672654   4.749836464 -4.4946436  1.393290981 -2.07862964
+20010607 -13.4217081   8.319858758  0.6670643 -0.987334271 -2.25523451
+20010610 -12.0901762   2.126245425  4.1423998  1.690238072  0.96134406
+20010611  10.1733345   3.442300373  2.5230991  3.193921070 -0.70738724
+20010612  15.2170576   4.233599565 -1.1410610 -2.134744676  0.25190786
+20010613   9.6824529   5.485146634  1.7209786 -0.060825108  1.94806258
+20010614  -1.2803635   4.569613637  2.7062083 -3.321190192 -0.87899702
+20010615 -18.8857461   0.844392460 -2.3848826  0.325902405  0.71969461
+20010616 -21.7275660   4.442643340 -4.6998612  0.947073602 -0.70378085
+20010617  -9.1555989   7.435403769  0.5291063 -0.485786466 -0.45618250
+20010618  -2.8244506   1.996608338  1.9707780  0.835807061  2.27320122
+20010620  55.1947319   3.679389136  0.2394119  4.554546242 -0.91134882
+20010621  -8.8640829  -3.351577649  1.3232176  1.707736720  4.75362642
+20010622  31.8846105  -2.309958099  4.1806290  2.701550623  1.12498979
+20010623  56.9378807   0.724236355 -2.3499813  1.992664603 -0.82070687
+20010624  32.0496764  -2.945492307  1.4816316  4.292153496  0.05333117
+20010625  59.1822508  -9.735009555  2.6179806 -1.572887105 -1.05320467
+20010626  18.2550031  -0.561997806 -5.2335134  3.281069302  0.47171243
+20010627  -7.1101951  -1.484518391 -5.5003625 -1.085175742  1.08524749
+20010628 -32.9337590  -5.139145237 -6.1870049 -1.120181644 -1.52067908
+20010629  -8.0000752  -6.755130909 -4.3230918  1.600949608  0.01617503
+20010630 -22.3311942  -6.871663883 -1.6892023 -0.225152297 -0.11612981
+20010701 -18.7854602  -9.331620141  2.7436861  1.378883124  1.85690797
+20010702  18.7917803 -12.294439487  3.4096018  0.083928108 -1.49052055
+20010703  51.2292500  -5.813376235 -1.0379912 -1.746970683 -2.76506936
+20010704 -12.1551106   2.802295473  1.8734482 -5.013952227 -0.51529251
+20010705   1.9292301   3.529912283  3.4693236 -3.721247165  2.17114986
+20010706   7.7279472  -3.856760227  0.5082112  0.804972865 -1.42103011
+20010707  21.0463517   9.782448336 -3.3115097  0.068666656  2.59301579
+20010708 -18.1485400  -2.737110555 -3.5057741  0.448333815  2.09904329
+20010709  -2.0167171  -1.491998560 -3.3381684  0.578150559  0.71738239
+20010710 -14.0920451   2.329366575 -9.1157097  0.336027490 -0.37132910
+20010711 -19.6745289  -0.293613526 -8.4436297  3.195362480 -1.81564065
+20010712 -35.1746014   0.204568785  2.1577566 -1.524915024  3.15645766
+20010713 -46.1868201  -1.269245286  9.7545376 -4.992675569 -0.47003912
+20010714 -23.9703679   0.414646387 -1.2238108  1.709278258  0.18416324
+20010715 -23.6487596  -0.971179894  1.0265340  0.390252595 -1.58823691
+20010716  -6.2822542  -0.710985634  2.2049489  0.615433544 -1.41043164
+20010717 -27.7182388  -0.819410185 -2.1912920 -0.287496063  3.91655404
+20010718 -23.3653140   6.961751548 -0.7454017 -0.422979587 -0.70380149
+20010719   0.5009125   5.513303201 -0.6193023  1.265466699  1.48833178
+20010720  -3.0658129   3.162856061 -1.2804597  0.814440120  0.38764706
+20010721 -24.1189287  -3.512767081 -3.4009821 -0.724550387  1.76337397
+20010722 -17.6685869  -4.679197241  0.1760787 -2.116981837 -0.13704947
+20010723  -8.5254894  -4.638553125  0.3873124  1.204906941  2.47095730
+20010724  -6.4437814  -4.539255316  1.4857365 -0.420202057 -2.29369193
+20010725  59.2203268   4.069921833 -0.8738313  0.153510155  1.80541373
+20010726  63.9210027   1.482490641 -0.2320228 -0.068664941 -1.79093110
+20010727  69.1222262   5.971206818 -1.9370468 -1.750424276 -3.53842911
+20010728  59.3624765   3.544014901 -2.5658486 -2.232280831  1.27808035
+20010729  71.2302738   1.027074053 -1.1402559 -2.253087932 -2.66567154
+20010730  67.3882206  -0.107126486 -4.9116437  0.867433344 -2.17217050
+20010731  -4.1164883 -10.589963507 -0.5612145  3.326095380 -1.57738632
+20010801  38.3447854  -7.927301571  2.3718127 -4.741197633 -1.88625971
+20010802  25.1900809   5.448189018 -1.9546738 -4.815712828 -0.60943286
+20010803 -13.4972129  -0.558852877 -2.7785809 -0.374842807 -0.86505228
+20010804 -27.7486548  -0.752283541 -5.3366517  0.029202523 -1.68963005
+20010805 -36.9660620  -0.947089364 -0.8417322 -3.269565230 -2.31871294
+20010806 -25.2471105  -2.754901944 -6.7011940 -1.741215579  0.43457700
+20010807 -18.7140236   0.223812581 -5.0690032 -2.089869185 -1.26406079
+20010808 -30.5990577  -1.727973391 -7.6364320  0.111221091 -0.66762581
+20010809 -20.8523232   0.068011107 -2.0066869  4.305130230 -2.00187429
+20010810 -13.3183020  -1.562053549  2.6780373  0.956741163 -1.00756219
+20010811   8.5328757  -3.116164828  2.0073243  5.696118679  0.34446590
+20010812  21.5791966  -1.621480445 -2.7186499  2.303007369 -0.50927048
+20010813 -14.5736086  -5.410886766  0.6970048 -1.124385344  4.51493632
+20010814  28.2276715  -8.330434621 -1.3236923 -2.582304390 -1.36020379
+20010815  18.9798659   0.751559021 -3.5150198 -1.552325365  3.02940496
+20010819 -23.9651632   0.659150101 -4.0975439 -1.607885483 -2.62922576
+20010820 -14.1913569  -2.133902104 -2.8739772  0.257555439  1.44528634
+20010821  23.9899775  -3.334018075  0.7954548  2.906524327 -0.11316451
+20010822  28.0013332  -3.022303768  0.6627704 -4.695005807  2.06130541
+20010823  41.9746958  -1.178930967 -4.3457119 -0.689788719  1.99204504
+20010824  76.3304316   5.200669555 -0.1650221  2.470025174  3.21800000
+20010825  71.2996847  -4.087790109 -4.7873924  0.696046097  1.16575105
+20010826  10.1519053  -0.916851730 -1.7886664 -5.095453992  3.46247043
+20010827  24.7839281  -2.290031338  2.2828039 -4.826597869  2.08636731
+20010828  23.1756834  -4.380570012  5.9739503 -2.912594132 -0.32173510
+20010829   9.4989381   6.363335331  3.4316233 -2.789213890 -0.22145262
+20010830 -15.3650015   3.274131043 -0.9121006 -1.146597844 -1.05535214
+20010831 -31.7014334  -1.501048491 -3.6823281  1.294000530 -1.00044568
+20010901 -12.0635785  -2.641144945  3.4715393  0.205095312  0.78186717
+20010902 -13.8141761  -3.712626661 -2.1605803  0.443989056 -0.81420405
+20010903 -36.0080021  -0.887052352  1.4071369 -0.349458790  1.91178627
+20010904 -19.8863898   0.027386151  1.0985551  2.085125057  0.01790731
+20010905 -24.3195663  -2.633371797  4.6159181  0.610291113 -3.34562204
+20010906 -31.8272772  -1.078766474 -0.3784150 -1.777347410 -1.66344094
+20010907 -22.2736709  -2.424563292 -1.7198489 -0.480842804  0.20602428
+20010908 -28.1844973   1.222022831 -4.5873415 -1.057278639 -1.15449986
+20010912 -12.6396915   0.365613696 -2.3569458  1.806228524  1.48158355
+20010913 -17.8492120   5.366500717 -5.7049060  1.252157550  0.95124721
+20010914 -19.8576278  -0.002285048  3.7719972  3.021728752  2.24353929
+20010915 -22.4652740   2.900036016  0.1427496 -1.034298238 -3.19672810
+20010916 -20.1411954   1.375115706  5.0880910  1.442451959 -3.01719700
+20010917 -31.2136196   0.367170378  9.3121747  1.792189556 -0.63828112
+20010918 -49.8837587   1.716868179  2.7580204  0.235429699  0.43855269
+20010919 -27.1821388   5.790405138 -1.9827168  1.597979648 -0.59316965
+20010920 -20.5048356   3.147092709  1.5275915 -0.409645151 -0.81882521
+20010921   5.2575181   1.989685225 10.3469448  2.490051772  0.47662174
+20010922   7.9820745  -0.860707319 11.9745028  1.365297351  0.22899196
+20010923   1.4174452   1.317056718 12.7978351 -0.987905162 -1.82790520
+20010924 -15.5650113   3.919830242  4.3180495 -0.814107655  1.16714991
+20010925  -7.4070628   4.231153159  5.0878992  1.869678291 -0.96307648
+20010927 -13.3450095  -1.326168790  0.8787823 -0.008030358  1.26154069
+20010928   8.7816958   0.606949205  3.4479838 -2.835112253  0.46816486
+20010929  -7.8067099   1.285473142 -2.3355019  3.011989760  1.35870850
+20010930 -20.9045335   0.535705084  0.7111695 -1.667775660  1.63988954
+                [,6]         [,7]         [,8]         [,9]        [,10]
+20010601 -2.88880772 -0.823626725 -0.593094825  0.489071132 -1.237352790
+20010602  0.19020160 -0.377875335 -0.707352875  0.519593601 -0.443319025
+20010603 -1.91290787  1.271127938  1.788125630 -0.163257172  0.159378876
+20010604 -0.24550306  0.561456424  0.485046562  0.387291523 -0.546341057
+20010605 -1.31477654  0.851705818  0.024561780  0.126029226  0.789903376
+20010606  0.01911023  0.609818186 -1.066154197  0.038662490  0.647957195
+20010607  1.26939553  2.177416147 -0.218061307 -0.145515864  0.220550856
+20010610 -0.66571838  0.389707975  0.319560560  0.305192605 -0.134249205
+20010611 -1.27653622  0.413938213  0.837099262 -1.012530523  0.132975948
+20010612 -3.60029161  0.649894764  0.402394609 -0.556279828 -0.358263363
+20010613  2.43067795  0.346186950  0.656782483  0.900973894  0.928929144
+20010614 -1.31138544  0.282843133 -1.613141619  1.880417953  0.426058899
+20010615 -2.39830381  3.339947692 -1.325168853  0.902649476 -0.323074204
+20010616 -0.59605207 -1.000525519  0.669424187  1.799378574 -0.406314538
+20010617  1.50859611  0.388776501 -1.493328734 -0.628759314  0.520890359
+20010618 -0.72284241 -1.097415838  0.692873864  0.948920130 -0.892435629
+20010620  0.32875611 -0.140771567  0.873396459  0.702392818 -0.486391070
+20010621  0.51416019  0.975446403 -2.856937361 -0.047233785  0.629773629
+20010622  1.16303841 -0.065419773 -0.192748175  0.525389557 -0.423869974
+20010623 -0.89932104  0.007984739 -0.274022209  2.033599605  0.277559284
+20010624  0.92748924 -0.978722724 -0.197887710  0.876623902 -0.731467454
+20010625  2.23133118  1.553086039 -1.302614509  0.066174119  0.902722474
+20010626  2.20096321  2.992406467  1.369699025  2.912130390  0.197454409
+20010627 -0.46927979  0.281254444 -0.208669694 -0.541834086 -0.386210558
+20010628  1.02711810  0.185636969 -1.193387608 -0.652253307 -0.131336629
+20010629 -1.54700854  0.019222952  0.281508212 -1.429558072  0.455666479
+20010630  0.27251079 -1.243756941  0.225148291  1.388369602  0.422281278
+20010701  1.03823286 -0.561833021 -0.877677763  1.592144140 -0.870946152
+20010702  0.41251025  0.760702677 -0.476435952  0.955072579 -0.392670713
+20010703 -0.32629037  0.831709274 -0.057311886  0.298369059 -0.947270046
+20010704 -0.19612272  1.858744932  0.089076386  2.185445801 -0.180748996
+20010705  1.84043516 -0.652493052  1.226437682 -0.833769381 -0.999462095
+20010706 -1.08498912  2.856063825 -0.424097091 -1.005956114  0.175554465
+20010707  2.04553272  0.652538396  1.525977138 -1.525862019 -0.795072438
+20010708  0.49597157 -0.264676277  0.448838227 -0.126032650 -0.281940822
+20010709 -0.20636259  0.548366632  2.489474236 -1.063710466  0.624218447
+20010710  0.23538749  1.887552648  0.478805741 -1.928590522  0.376551752
+20010711  1.00364355 -0.314404133 -1.284422388 -0.553836913 -1.251076800
+20010712 -2.44553829 -1.110237712  1.287022755  1.201692247  0.062451651
+20010713  1.12451495  1.076656429 -0.577558064 -0.663637556 -0.395823308
+20010714 -0.37906306 -0.238817431  1.369863554 -0.912617544  0.674729524
+20010715  0.19069435 -2.073293819  0.229584934  1.372724167 -0.820767516
+20010716 -2.19656424  1.528517707 -0.335581041 -1.074211704 -0.247798896
+20010717 -5.08272770 -0.000836470 -0.341724308  1.409349839  0.117423181
+20010718  0.58802778  0.479513355 -0.214647202 -0.526826826 -0.179533151
+20010719  0.66484696 -0.497021504  0.175126441  1.748303783  0.240943397
+20010720  0.34670123 -0.510655722 -0.047543598  0.064172615  0.531559254
+20010721  0.76672364 -0.623546063 -0.657624470 -0.190054979 -0.215711940
+20010722 -1.85835219 -0.560857155  2.173594378  0.112956627  0.330797569
+20010723 -0.16643771  0.956883886 -1.127507023  1.335024390 -0.348700858
+20010724 -1.38686216 -1.246927566  0.876790026 -0.188998054 -0.706636131
+20010725 -0.43908805 -1.333447710  0.600926924 -1.021397840  0.801508962
+20010726 -0.20994341  0.903314521 -0.798184915 -0.448670159 -0.887185974
+20010727 -0.98765116  1.732746627 -2.483504340 -0.646976057  0.268599093
+20010728  1.11299914 -0.390242180  1.717709829  0.925027675  1.265047778
+20010729 -0.11940006 -2.133363823  1.547320315  0.581604467 -0.417043965
+20010730 -0.80912680 -0.960755885 -0.011319646 -0.358367629 -0.561917734
+20010731 -0.15090615 -1.226884715 -1.189747479  0.013851185 -0.539293420
+20010801  1.05151847 -0.494384617  1.277694735  0.106870833  0.379925621
+20010802 -0.38539174  0.038089075 -0.446025590  1.640900564  0.435015584
+20010803  1.14273987  1.693861258  2.522603118 -1.397801240 -1.926473602
+20010804 -0.17674416  0.518303216  0.063530582 -0.121025268  0.586065716
+20010805  2.49263833 -0.278272922 -0.514438674  0.748552437  0.077373043
+20010806 -0.53837729 -0.044223034 -0.891262100 -0.089998703  0.628607560
+20010807 -1.05512537  0.865134901 -0.459853054  0.964859707  0.290610864
+20010808 -0.32749771  0.150800278 -0.256701824 -0.523298629  0.386204232
+20010809  2.35726033  1.933026719  2.367614314 -0.751644340 -0.185880470
+20010810  1.21324166 -0.895337596  0.409811702  0.278866763  0.319598203
+20010811 -0.60656916 -0.372571110  0.229507131  1.058362216  0.201207584
+20010812 -0.28099579 -0.259950869  2.606172418  0.363631798  1.526097332
+20010813  3.65477212  0.550719932  1.631559676 -0.419614688 -0.356667344
+20010814 -1.61933956 -0.580843773  0.324390710 -1.260275807  0.143277321
+20010815  1.13259703  1.018370701 -0.833065657 -0.195625391 -0.838474157
+20010819  1.13688234 -1.638684397 -0.813522775  1.234763132  0.557200172
+20010820  0.43560068  0.257148935 -0.951233750 -1.456614028 -0.682300818
+20010821 -1.72625713  1.925473752 -0.306675044 -0.306268745 -0.377095543
+20010822  1.55805736 -0.463158646  0.005517895 -0.572131540  0.890367567
+20010823  0.07860197 -0.448566416 -0.819633125  0.391887033 -0.130065876
+20010824  1.05882191 -2.319896757 -1.669145835 -0.548620102 -1.375996358
+20010825 -0.38679906  0.151005426 -0.725640814 -1.337896249  1.093317708
+20010826  0.15162519 -0.710949346  1.851292999 -0.660439421 -1.087599004
+20010827 -0.04660453  0.564598124 -2.315261879  0.329469559  0.081594461
+20010828  0.10322512  0.664432702  2.971540743 -0.292233209  1.240364549
+20010829  2.62450209 -1.403432555  0.507035529 -0.848187920 -1.365654802
+20010830  1.08537576 -0.903414046  0.153114066  0.908647869 -0.341055009
+20010831 -0.72450211 -1.108173149  0.843566958 -0.311059107  1.114984447
+20010901  0.87938669  0.812243427  0.201883353  0.538222194  0.325697222
+20010902 -0.64905027 -2.101101177  0.159120256 -1.771146764 -0.034204948
+20010903  0.69742092  0.504896492  0.251399649 -0.253817383 -0.461501494
+20010904  4.38131886  0.199078707 -2.216837901 -1.440511408  1.051483283
+20010905 -0.28935381 -1.700825388  1.078386102  0.060005299 -0.003041595
+20010906  1.78920358  0.525427656 -0.161943305  0.085485662 -0.472342198
+20010907 -1.84046062 -1.058309328 -0.470644347 -0.571581069 -1.050362836
+20010908 -0.29814527 -1.261444336  0.430939130  0.228668487  0.431248011
+20010912 -4.04527169 -2.032905230 -0.559839368 -0.853500899  1.010587557
+20010913 -1.23398208 -0.063661720 -0.400025813 -0.254096913  0.036993668
+20010914  1.48026149  0.474529338  0.100008241  1.556541683  0.869763158
+20010915  1.93963931 -0.844199781 -0.168622468 -0.262154382 -0.233606754
+20010916  2.37223545 -0.872430938 -0.756718373  0.006208953  0.770152895
+20010917  0.30746836  2.612375465  0.163834995 -0.848315951 -0.191990944
+20010918 -0.50660901 -0.488934452 -0.359821735  0.195645219 -0.560647186
+20010919 -0.66084372 -0.328967624  0.051422174  0.696801605  0.004224321
+20010920  2.14248091 -1.932054091 -0.260535207  0.616317180  0.515859955
+20010921  0.91235832 -2.512379723 -1.667619293 -2.796550268  1.194162627
+20010922 -0.43143741  0.367625645 -0.724286530  0.385677744  0.256366410
+20010923 -3.01584696  1.102695441  0.637076098 -0.454576557 -0.128466683
+20010924 -0.05040901 -1.018024124 -0.489646293 -0.729820444  0.898740950
+20010925 -2.43139935 -0.644737715  0.295864593 -0.803204123  0.509121910
+20010927 -0.67236071 -1.107883252 -0.452234288 -0.207381075 -0.155319770
+20010928 -1.48804616 -1.267896738 -2.263670801 -0.523985331 -0.182263138
+20010929  1.34327907 -0.034919940  0.020738595 -0.398675676 -0.074263131
+20010930 -2.09050355  1.319937595  0.084567429 -1.486194116 -0.252201102</code></pre>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="avec-le-package-factominer" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="avec-le-package-factominer"><span class="header-section-number">2.2</span> Avec le package FactoMineR</h2>
+<p>Rassurez-vous, nous avons programmé les étapes de l’ACP à des fins pédagogiques. En pratique, on utilise la librairie <code>FactoMineR</code>. Et on s’appuie sur la librairie <code>factoextra</code> pour les graphiques.</p>
+<p>On commence par programmer l’ACP centrée (pas réduite, <code>scale.unit=F</code>). On peut déclarer à la fonction <code>PCA</code> des variables qualitatives et quantitatives supplémentaires, ainsi que des individus supplémentaires. Ces éléments ne sont donc pas utilisés pour calculer l’ACP mais peuvent être exploités par la suite. Ici, on déclare donc les deux variables qualitatives <strong>pluie</strong> et <strong>vent</strong>. On trace ensuite les valeurs propres avec la fonction <code>fviz_eig()</code>.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-19_93c966326f0efe5bb9d66e671d87d1ab">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>respca<span class="ot">&lt;-</span><span class="fu">PCA</span>(Ozone,<span class="at">quali.sup=</span><span class="fu">c</span>(<span class="dv">11</span>,<span class="dv">12</span>),<span class="at">scale.unit =</span> F,<span class="at">graph=</span>F)</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>respca<span class="sc">$</span>eig</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         eigenvalue percentage of variance cumulative percentage of variance
+comp 1  825.6179071            94.54035814                          94.54036
+comp 2   16.9181147             1.93726978                          96.47763
+comp 3   16.2447331             1.86016179                          98.33779
+comp 4    5.1530123             0.59006427                          98.92785
+comp 5    3.0845093             0.35320287                          99.28106
+comp 6    2.3463320             0.26867521                          99.54973
+comp 7    1.3545802             0.15511110                          99.70484
+comp 8    1.2006745             0.13748756                          99.84233
+comp 9    0.9444947             0.10815278                          99.95048
+comp 10   0.4324259             0.04951649                         100.00000</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_eig</span>(respca)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<section id="etude-des-individus" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="etude-des-individus"><span class="header-section-number">2.2.1</span> Etude des individus</h3>
+<p><strong>Question :</strong> Que contient la sortie <code>respca$ind$coord$</code> ? Comparez avec les résultats de la partie précédente ? Vérifiez visuellement à l’aide de la commande <code>fviz_pca_ind(respca)</code>.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-20_944e4d231bd607cbe591dda3fccd7556">
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(respca,<span class="at">geom=</span><span class="fu">c</span>(<span class="st">"point"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<p><strong>Question :</strong> Que représentent les graphiques suivants ? Commentez.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-21_f597e6e93a6e508e60466478e885d383">
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(respca,<span class="at">col.ind=</span><span class="st">"contrib"</span>,<span class="at">geom=</span><span class="fu">c</span>(<span class="st">"point"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(respca,<span class="at">geom=</span><span class="fu">c</span>(<span class="st">"point"</span>),<span class="at">select.ind =</span> <span class="fu">list</span>(<span class="at">cos2=</span><span class="fl">0.95</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-21-2.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(respca,<span class="at">habillage=</span><span class="dv">11</span>,<span class="at">geom=</span><span class="fu">c</span>(<span class="st">"point"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-21-3.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(respca,<span class="at">habillage=</span><span class="dv">12</span>,<span class="at">geom=</span><span class="fu">c</span>(<span class="st">"point"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-21-4.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+</section>
+<section id="etude-des-variables" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="etude-des-variables"><span class="header-section-number">2.2.2</span> Etude des variables</h3>
+<p><strong>Question :</strong> On représente le graphique des corrélations entre les variables initiales et les méta-variables. Commentez.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-22_83baff08ea51192bc1b89be5a37fc85d">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(respca,<span class="at">choix=</span><span class="st">"varcor"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<p><strong>Question :</strong> Afin de visualiser les corrélations des variables initiales avec toutes les méta-variables, utilisez la fonction <code>corrplot()</code>. Commentez.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-23_64b5a869351130e32e48e66b95b463a9">
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">corrplot</span>(respca<span class="sc">$</span>var<span class="sc">$</span>cor,<span class="at">method=</span><span class="st">"ellipse"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="acp-centrée-réduite" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> ACP centrée réduite</h1>
+<section id="a-la-main-1" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="a-la-main-1"><span class="header-section-number">3.1</span> A la main</h2>
+<p>On fait maintenant une analyse en composantes principales sur les données centrées et réduites.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-24_e371b83caef6de814ce04905ffa68bb8">
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>s<span class="ot">&lt;-</span><span class="fu">sqrt</span>((n<span class="dv">-1</span>)<span class="sc">*</span><span class="fu">apply</span>(OzoneC,<span class="dv">2</span>,var)<span class="sc">/</span>n)</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>OzoneCR<span class="ot">&lt;-</span>OzoneC<span class="sc">%*%</span><span class="fu">diag</span>(<span class="dv">1</span><span class="sc">/</span>s)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>Question :</strong> Comparez <code>OzoneCR</code> avec <code>scale(Ozone[,-c(11,12)])</code>.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-25_f1a3436d35d673c944d7e5acb867043b">
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-26_fe88afa2a171d97532608e5b30010cbe">
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(OzoneCR)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>               [,1]       [,2]       [,3]        [,4]        [,5]         [,6]
+20010601 -0.1177278 -0.8880454 -0.7521395 -0.93727903 -0.35945082 -0.448069455
+20010602 -0.2959103 -0.4377041 -0.7769890 -1.09246948  0.02765006 -0.007860868
+20010603  0.0604548 -0.9845471 -0.9757846 -0.69340833 -1.13365259 -0.007860868
+20010604  0.8444581 -0.6950420 -0.4539462 -0.02830642 -1.52075347 -1.768695216
+20010605  0.1317278 -0.3090352 -0.2551506 -0.49387776  1.18895272  1.312764893
+20010606 -0.3671834 -0.2125335 -0.4290967 -0.95944910  0.41475095  0.432347719
+               [,7]       [,8]        [,9]      [,10]
+20010601  1.3651524  0.7283376 -0.03560567  0.3560461
+20010602  0.9344564 -1.1887825 -0.85837422 -0.4680103
+20010603 -0.3576315  1.5905399  1.25411341  0.7905219
+20010604 -2.0804153  0.8390602  0.70362487  0.5422755
+20010605  0.9344564  0.2725508 -0.48268673 -0.9434495
+20010606  0.9344564 -1.6878739 -1.21767749 -1.5403489</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">scale</span>(Ozone[,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">11</span>,<span class="dv">12</span>)]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>               maxO3         T9        T12         T15         Ne9         Ne12
+20010601 -0.11720102 -0.8840720 -0.7487743 -0.93308537 -0.35784253 -0.446064660
+20010602 -0.29458634 -0.4357457 -0.7735125 -1.08758145  0.02752635 -0.007825696
+20010603  0.06018431 -0.9801419 -0.9714186 -0.69030582 -1.12858029 -0.007825696
+20010604  0.84067974 -0.6919321 -0.4519151 -0.02817977 -1.51394917 -1.760781551
+20010605  0.13113844 -0.3076525 -0.2540090 -0.49166800  1.18363299  1.306891196
+20010606 -0.36554047 -0.2115826 -0.4271768 -0.95515624  0.41289523  0.430413268
+               Ne15        Vx9        Vx12       Vx15
+20010601  1.3590443  0.7250788 -0.03544636  0.3544530
+20010602  0.9302754 -1.1834635 -0.85453360 -0.4659163
+20010603 -0.3560313  1.5834233  1.24850213  0.7869849
+20010604 -2.0711070  0.8353060  0.70047665  0.5398492
+20010605  0.9302754  0.2713314 -0.48052704 -0.9392282
+20010606  0.9302754 -1.6803219 -1.21222924 -1.5334569</code></pre>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> Quelle matrice cherche-t-on à diagonaliser dans ce cadre en ACP ? Programmez cette matrice et diagonalisez-la à l’aide de la fonction <code>eigen()</code>.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-27_1ccd795179e04da461207760608182fc">
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>Gamma2<span class="ot">&lt;-</span> .... </span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>B<span class="ot">&lt;-</span><span class="fu">eigen</span>(...)  </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-28_c3a53d0c7e583079ea84fa3d64cce541">
+<div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>Gamma2<span class="ot">&lt;-</span><span class="fu">t</span>(OzoneCR)<span class="sc">%*%</span>W<span class="sc">%*%</span>OzoneCR  <span class="co"># (n-1)*cor(Ozone[,-c(11,12)])/n  </span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>B<span class="ot">&lt;-</span><span class="fu">eigen</span>(Gamma2<span class="sc">%*%</span>M)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> Que représentent les valeurs propres dans ce cas ? Que représente la somme de ces valeurs propres ? Vérifiez numériquement.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-29_9731139b4e82ffddff49b95607d8f715">
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-30_78dc7f14b670f113dac53d92c86802f2">
+<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>B<span class="sc">$</span>values</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 5.86849076 1.79480435 0.82289456 0.45006967 0.34767874 0.25343220
+ [7] 0.18152187 0.15797033 0.09070360 0.03243391</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(B<span class="sc">$</span>values)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>Inertie<span class="ot">=</span><span class="fu">sum</span>(OzoneCR<span class="sc">^</span><span class="dv">2</span>)<span class="sc">/</span>n</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>Inertie</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10</code></pre>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> Comment peut-on obtenir les résultats de cette ACP centrée réduite à partir du tableau de données centrées. Vérifiez numériquement.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-31_d6fb98d3517a7d52e794d31c04f160f1">
+<div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-32_cc6d49574e625dbe2c9f84588f15187c">
+<div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>V<span class="ot">&lt;-</span>(n<span class="dv">-1</span>)<span class="sc">*</span><span class="fu">apply</span>(OzoneC,<span class="dv">2</span>,var)<span class="sc">/</span>n</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>M<span class="ot">&lt;-</span><span class="fu">diag</span>(<span class="dv">1</span><span class="sc">/</span>V)</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>Gamma<span class="ot">&lt;-</span><span class="fu">t</span>(OzoneC)<span class="sc">%*%</span>W<span class="sc">%*%</span>OzoneC </span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a><span class="fu">eigen</span>(Gamma<span class="sc">%*%</span>M)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>eigen() decomposition
+$values
+ [1] 5.86849076 1.79480435 0.82289456 0.45006967 0.34767874 0.25343220
+ [7] 0.18152187 0.15797033 0.09070360 0.03243391
+
+$vectors
+             [,1]        [,2]       [,3]        [,4]         [,5]         [,6]
+ [1,]  0.95642601 -0.81076580 0.87339881  0.50953607 -0.967634299  0.997130434
+ [2,]  0.09057083 -0.23766281 0.17884014  0.02989243  0.112446459 -0.014339376
+ [3,]  0.13804051 -0.24987914 0.13912011 -0.06291551  0.008391432 -0.038088834
+ [4,]  0.15739574 -0.25409553 0.08151976 -0.35701969  0.021206788 -0.036939839
+ [5,] -0.08411793 -0.02863628 0.14059255 -0.58606889  0.006148810  0.011858894
+ [6,] -0.07694030 -0.00521981 0.19455035 -0.16547786  0.028103447  0.014455722
+ [7,] -0.06484141 -0.02387939 0.28064424  0.44726887 -0.031824336 -0.012777942
+ [8,]  0.07391323  0.17572793 0.14132879 -0.18887309 -0.167119002 -0.038363925
+ [9,]  0.07568279  0.24666644 0.09614871 -0.02816806  0.069248266 -0.007380799
+[10,]  0.06947315  0.25696094 0.11659828  0.02612345  0.126313222  0.025900277
+             [,7]        [,8]        [,9]       [,10]
+ [1,] -0.53012703 -0.69040429 -0.26350889 -0.03583229
+ [2,]  0.11118512 -0.21396827  0.53558586 -0.10642743
+ [3,] -0.23565101  0.24099190 -0.24078949  0.72959735
+ [4,]  0.15245955  0.16104126 -0.67364476 -0.65191688
+ [5,] -0.46241598  0.04235049  0.08871324 -0.03953204
+ [6,]  0.52879036 -0.07102240 -0.13799740  0.11996576
+ [7,] -0.21865214  0.04919737 -0.07826496 -0.09710730
+ [8,]  0.17200225  0.03002554  0.19983942 -0.01828170
+ [9,] -0.23610300 -0.45472981 -0.22740392  0.05374461
+[10,]  0.03524128  0.42024904  0.08512903 -0.03839575</code></pre>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="avec-factominer" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="avec-factominer"><span class="header-section-number">3.2</span> Avec FactoMineR</h2>
+<p><strong>Question :</strong> On fait une ACP centrée réduite à l’aide de la fonction <code>PCA()</code> de la librairie <code>FactoMineR</code> en imposant <code>scale.unit=T</code> et on trace les valeurs propres à l’aide de <code>fviz_eig()</code> de la librairie <code>factoextra</code>. Interprétez les résultats.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-33_0328c476b07ab6042e93297908cad697">
+<div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>respca2<span class="ot">&lt;-</span><span class="fu">PCA</span>(Ozone,<span class="at">quali.sup=</span><span class="fu">c</span>(<span class="dv">11</span>,<span class="dv">12</span>),<span class="at">scale.unit=</span>T,<span class="at">graph=</span>F)</span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>respca2<span class="sc">$</span>eig</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        eigenvalue percentage of variance cumulative percentage of variance
+comp 1  5.86849076             58.6849076                          58.68491
+comp 2  1.79480435             17.9480435                          76.63295
+comp 3  0.82289456              8.2289456                          84.86190
+comp 4  0.45006967              4.5006967                          89.36259
+comp 5  0.34767874              3.4767874                          92.83938
+comp 6  0.25343220              2.5343220                          95.37370
+comp 7  0.18152187              1.8152187                          97.18892
+comp 8  0.15797033              1.5797033                          98.76862
+comp 9  0.09070360              0.9070360                          99.67566
+comp 10 0.03243391              0.3243391                         100.00000</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_eig</span>(respca2)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-33-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<p><strong>Question :</strong> Représentez le graphe des individus et celui des variables à l’aide des fonctions <code>fviz_pca_ind()</code>et <code>fviz_pca_var()</code> dans le premier plan factoriel. Quelles différences remarquez-vous avec l’ACP centrée ?</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-34_9374f829ba18ecf2e199a698b9fde295">
+<div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-35_82199709fb30f2f67ecc991ce5817030">
+<div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_var</span>(respca2)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-35-1.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(respca2,<span class="at">geom=</span><span class="fu">c</span>(<span class="st">"point"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-35-2.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> Afin de visualiser les corrélations des variables intiales avec toutes les méta-variables, utilisez la fonction <code>corrplot()</code>. Commentez.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-36_f055e571f4b2b59d48cd6a4a40873e76">
+<div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-37_6a22177826d5d6e7f3e7f2cdc245288a">
+<div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="fu">corrplot</span>(respca2<span class="sc">$</span>var<span class="sc">$</span>cor,<span class="at">method=</span><span class="st">"ellipse"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-37-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> Poursuivez l’exploitation des résultats en regardant d’autres plans factoriels, en exploitant l’information des variables qualitatives <strong>pluie</strong> et <strong>vent</strong>.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-38_87481759f39b29f234419f1755e839fd">
+<div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Composantes principales / variables initiales :</li>
+</ul>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-39_364ae202266ef11ee9d0ccd72e19868f">
+<div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_var</span>(respca2,<span class="at">axes=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-39-1.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_var</span>(respca2,<span class="at">axes=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-39-2.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<ul>
+<li>Contributions des variables à la construction des axes principaux :</li>
+</ul>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-40_09029acb1e75baae65fb634707bd680a">
+<div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_contrib</span>(respca2,<span class="at">choice=</span><span class="st">"var"</span>,<span class="at">axes =</span> <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-40-1.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_contrib</span>(respca2,<span class="at">choice=</span><span class="st">"var"</span>,<span class="at">axes =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-40-2.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_contrib</span>(respca2,<span class="at">choice=</span><span class="st">"var"</span>,<span class="at">axes =</span> <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-40-3.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<ul>
+<li><p>Projection des individus dans les plans factoriels :</p>
+<ul>
+<li>Couleur en fonction du vent</li>
+</ul></li>
+</ul>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-41_93a83daee4f1f862c212f86603a06919">
+<div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(respca2,<span class="at">habillage=</span><span class="dv">11</span>,<span class="at">axes=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>),<span class="at">label=</span><span class="st">"none"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-41-1.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(respca2,<span class="at">habillage=</span><span class="dv">11</span>,<span class="at">axes=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>),<span class="at">label=</span><span class="st">"none"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-41-2.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<ul>
+<li>Couleur en fonction de la pluie</li>
+</ul>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-42_c75192ff1d78b9c441ed18255ebcbd2f">
+<div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(respca2,<span class="at">habillage=</span><span class="dv">12</span>,<span class="at">axes=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>),<span class="at">label=</span><span class="st">"none"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-42-1.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(respca2,<span class="at">habillage=</span><span class="dv">12</span>,<span class="at">axes=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>),<span class="at">label=</span><span class="st">"none"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-42-2.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="acp-sur-les-données-datagym3mic" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> ACP sur les données DataGym3MIC</h1>
+<p>On met maintenant en pratique l’ACP sur le jeu de données <strong>DataGym3MIC</strong> étudié dans le TP2. On rappelle qu’il fournit un aperçu des routines d’exercice, des attributs physiques et des mesures de la condition physique de <span class="math inline">\(n=973\)</span> membres d’une salle de sport, décrits par les variables suivantes :</p>
+<ul>
+<li><em>gender</em> : sexe du membre (<em>Female</em> ou <em>Male</em>),</li>
+<li><em>weight</em> : poids (en kg),</li>
+<li><em>height</em> : taille (en m),</li>
+<li><em>duration</em> : durée de chaque séance d’entraînement (en heures),</li>
+<li><em>calories</em> : total des calories brûlées au cours de chaque séance,</li>
+<li><em>fat</em> : pourcentage de graisse corporelle,</li>
+<li><em>water</em> : consommation quotidienne d’eau pendant les séances d’entraînement (en litres),</li>
+<li><em>level</em> : niveau d’expérience, de débutant (1) à expert (3),</li>
+<li><em>bmi</em> : indice de masse corporelle (IMC), calculé à partir de la taille et du poids.</li>
+</ul>
+<p>On charge les données et on transforme les variables qualitatives <strong>gender</strong> et <strong>level</strong> comme dans le TP2.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-43_964b033aecb972fadd13209f209994dd">
+<div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>gym<span class="ot">&lt;-</span><span class="fu">read.table</span>(<span class="st">"DataGym3MIC.txt"</span>,<span class="at">header=</span><span class="cn">TRUE</span>)</span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>gym<span class="sc">$</span>gender<span class="ot">&lt;-</span><span class="fu">factor</span>(gym<span class="sc">$</span>gender,<span class="at">labels=</span><span class="fu">c</span>(<span class="st">"femme"</span>,<span class="st">"homme"</span>))</span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>gym<span class="sc">$</span>level<span class="ot">&lt;-</span><span class="fu">factor</span>(gym<span class="sc">$</span>level,<span class="at">labels=</span><span class="fu">c</span>(<span class="st">"debutant"</span>,<span class="st">"interm"</span>,<span class="st">"expert"</span>))</span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(gym)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   gender        weight           height         duration        calories     
+ femme:462   Min.   : 40.00   Min.   :1.500   Min.   :0.500   Min.   : 303.0  
+ homme:511   1st Qu.: 58.10   1st Qu.:1.620   1st Qu.:1.040   1st Qu.: 720.0  
+             Median : 70.00   Median :1.710   Median :1.260   Median : 893.0  
+             Mean   : 73.85   Mean   :1.723   Mean   :1.256   Mean   : 905.4  
+             3rd Qu.: 86.00   3rd Qu.:1.800   3rd Qu.:1.460   3rd Qu.:1076.0  
+             Max.   :129.90   Max.   :2.000   Max.   :2.000   Max.   :1783.0  
+      fat            water            level          bmi       
+ Min.   :10.00   Min.   :1.500   debutant:376   Min.   :12.32  
+ 1st Qu.:21.30   1st Qu.:2.200   interm  :406   1st Qu.:20.11  
+ Median :26.20   Median :2.600   expert  :191   Median :24.16  
+ Mean   :24.98   Mean   :2.627                  Mean   :24.91  
+ 3rd Qu.:29.30   3rd Qu.:3.100                  3rd Qu.:28.56  
+ Max.   :35.00   Max.   :3.700                  Max.   :49.84  </code></pre>
+</div>
+</div>
+<p>L’ACP sera réalisée sur les <span class="math inline">\(7\)</span> variables quantitatives ; les variables qualitatives <strong>gender</strong> (colonne 1) et <strong>level</strong> (colonne 8) seront utilisées comme variables supplémentaires pour l’interprétation.</p>
+<p><strong>Question :</strong> En vous appuyant sur les résultats du TP2 (échelles et dispersions des variables, corrélations, …), faut-il faire une ACP centrée ou une ACP centrée réduite sur ces données ? Justifiez votre réponse, éventuellement en comparant numériquement les deux ACP.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-44_ab0f9ffe135fe36048c677580a000f16">
+<div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-45_6f73df8dcc98bc368f1452384bf5ca2c">
+<div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">apply</span>(gym[,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">8</span>)],<span class="dv">2</span>,var),<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   weight    height  duration  calories       fat     water       bmi 
+  449.758     0.016     0.118 74333.396    39.180     0.360    44.367 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a>respcaGymC<span class="ot">&lt;-</span><span class="fu">PCA</span>(gym,<span class="at">quali.sup=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">8</span>),<span class="at">scale.unit=</span>F,<span class="at">graph=</span>F)</span>
+<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>respcaGymC<span class="sc">$</span>eig</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         eigenvalue percentage of variance cumulative percentage of variance
+comp 1 7.427541e+04           9.931162e+01                          99.31162
+comp 2 4.792835e+02           6.408368e-01                          99.95246
+comp 3 2.460961e+01           3.290484e-02                          99.98536
+comp 4 1.073068e+01           1.434770e-02                          99.99971
+comp 5 1.988365e-01           2.658589e-04                          99.99997
+comp 6 1.828421e-02           2.444732e-05                         100.00000
+comp 7 7.868451e-04           1.052069e-06                         100.00000</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a><span class="fu">corrplot</span>(respcaGymC<span class="sc">$</span>var<span class="sc">$</span>cor,<span class="at">method=</span><span class="st">"ellipse"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-45-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<p>Les variables quantitatives ne sont pas exprimées dans les mêmes unités et ont des variances sans commune mesure (environ <span class="math inline">\(74000\)</span> pour <em>calories</em> contre moins de <span class="math inline">\(1\)</span> pour <em>height</em>, <em>duration</em> ou <em>water</em>). L’ACP centrée est alors dominée par la variable <em>calories</em> : le premier axe porte plus de <span class="math inline">\(99\%\)</span> de l’inertie et la première composante principale est quasiment la variable <em>calories</em>. Il faut donc faire une ACP centrée réduite.</p>
+</div>
+</div>
+<p><strong>Question :</strong> Réalisez l’ACP adaptée à l’aide de la fonction <code>PCA()</code> de la librairie <code>FactoMineR</code>. Combien de composantes principales décidez-vous de retenir ?</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-46_46b8f1f48a6a59f4f9c9aa7c664295a9">
+<div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span>
+<span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a>respcaGym<span class="ot">&lt;-</span><span class="fu">PCA</span>(...)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-47_1176a31ab4501a9d599849b14c31253b">
+<div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>respcaGym<span class="ot">&lt;-</span><span class="fu">PCA</span>(gym,<span class="at">quali.sup=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">8</span>),<span class="at">scale.unit=</span>T,<span class="at">graph=</span>F)</span>
+<span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a>respcaGym<span class="sc">$</span>eig</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        eigenvalue percentage of variance cumulative percentage of variance
+comp 1 2.906808555            41.52583650                          41.52584
+comp 2 1.873348940            26.76212771                          68.28796
+comp 3 1.231513219            17.59304598                          85.88101
+comp 4 0.570871051             8.15530072                          94.03631
+comp 5 0.328284819             4.68978313                          98.72609
+comp 6 0.082686733             1.18123904                          99.90733
+comp 7 0.006486684             0.09266692                         100.00000</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_eig</span>(respcaGym,<span class="at">addlabels=</span><span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-47-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<p>L’inertie totale vaut <span class="math inline">\(p=7\)</span>. Les deux premiers axes portent environ <span class="math inline">\(68\%\)</span> de l’inertie et les trois premiers environ <span class="math inline">\(86\%\)</span>. On retient <span class="math inline">\(3\)</span> composantes principales (les valeurs propres suivantes sont inférieures à <span class="math inline">\(1\)</span>, c’est-à-dire à l’inertie moyenne par variable).</p>
+</div>
+</div>
+<p><strong>Question :</strong> Etudiez les corrélations entre les variables initiales et les composantes principales retenues. Interprétez les méta-variables.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-48_37cbb91e9bef9a565a7fd026f03a797f">
+<div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-49_e19bde40ac533d73a66c2e54873937fb">
+<div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_var</span>(respcaGym,<span class="at">axes=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-49-1.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb93"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_var</span>(respcaGym,<span class="at">axes=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-49-2.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a><span class="fu">corrplot</span>(respcaGym<span class="sc">$</span>var<span class="sc">$</span>cor[,<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>],<span class="at">method=</span><span class="st">"ellipse"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-49-3.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb95"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_contrib</span>(respcaGym,<span class="at">choice=</span><span class="st">"var"</span>,<span class="at">axes =</span> <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-49-4.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_contrib</span>(respcaGym,<span class="at">choice=</span><span class="st">"var"</span>,<span class="at">axes =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-49-5.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb97"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_contrib</span>(respcaGym,<span class="at">choice=</span><span class="st">"var"</span>,<span class="at">axes =</span> <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-49-6.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<ul>
+<li>La 1ère composante principale est corrélée positivement à <em>calories</em>, <em>duration</em>, <em>water</em> et négativement à <em>fat</em> : elle oppose les membres ayant des séances longues et intenses à ceux ayant un fort pourcentage de graisse.</li>
+<li>La 2ème composante principale est corrélée positivement à <em>weight</em> et <em>bmi</em> (et négativement à <em>duration</em>, <em>calories</em>) : elle traduit la corpulence.</li>
+<li>La 3ème composante principale est corrélée négativement à <em>height</em> (et positivement à <em>bmi</em>) : elle distingue, à poids donné, les membres grands des membres petits.</li>
+</ul>
+</div>
+</div>
+<p><strong>Question :</strong> Représentez les individus dans les plans factoriels retenus en les colorant selon les modalités des variables qualitatives <strong>gender</strong> et <strong>level</strong>. Interprétez en croisant avec le graphe des variables.</p>
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-50_bf742ed614d7097dee37f38c8c0b6697">
+<div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP3-ACP-Correction_cache/html/unnamed-chunk-51_648c3a54625544a11da685fffedc3c8d">
+<div class="sourceCode cell-code" id="cb99"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(respcaGym,<span class="at">habillage=</span><span class="dv">1</span>,<span class="at">axes=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>),<span class="at">geom=</span><span class="fu">c</span>(<span class="st">"point"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-51-1.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(respcaGym,<span class="at">habillage=</span><span class="dv">8</span>,<span class="at">axes=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>),<span class="at">geom=</span><span class="fu">c</span>(<span class="st">"point"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-51-2.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(respcaGym,<span class="at">habillage=</span><span class="dv">1</span>,<span class="at">axes=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>),<span class="at">geom=</span><span class="fu">c</span>(<span class="st">"point"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-51-3.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb102"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a><span class="fu">fviz_pca_ind</span>(respcaGym,<span class="at">habillage=</span><span class="dv">8</span>,<span class="at">axes=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>),<span class="at">geom=</span><span class="fu">c</span>(<span class="st">"point"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP3-ACP-Correction_files/figure-html/unnamed-chunk-51-4.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb103"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>respcaGym<span class="sc">$</span>quali.sup<span class="sc">$</span>coord[,<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>              Dim.1       Dim.2      Dim.3
+femme    -0.9556826 -0.63493514  0.4805836
+homme     0.8640418  0.57405095 -0.4345002
+debutant -0.9002518  0.50171705 -0.2757778
+interm   -0.2893009  0.06870138  0.1430423
+expert    2.3871771 -1.13370875  0.2388340</code></pre>
+</div>
+</div>
+<ul>
+<li>Dans le premier plan factoriel, les experts se distinguent nettement (à droite et en bas, du côté de <em>duration</em> et <em>calories</em>), alors que débutants et intermédiaires sont plus mélangés. Cela traduit le lien fort entre <em>level</em> et les variables <em>duration</em>, <em>calories</em>, <em>fat</em> vu au TP2.</li>
+<li>On observe également une séparation femmes / hommes selon la direction de <em>weight</em> et <em>water</em> (du bas à gauche vers le haut à droite), cohérente avec le lien entre <em>gender</em> et <em>weight</em>, <em>height</em>, <em>water</em>.</li>
+<li>Les experts se scindent eux-mêmes en deux groupes selon le sexe.</li>
+<li>Selon le 3ème axe, il n’y a pas de distinction marquée des modalités de <em>level</em> ni de <em>gender</em>.</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+</body></html>

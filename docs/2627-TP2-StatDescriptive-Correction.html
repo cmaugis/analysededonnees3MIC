@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.433">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3MIC-Analyse de données - TP2 - Statistique Descriptive - Correction</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="floating nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./LogoINSAToulouse.jpg" alt="" class="navbar-logo">
+    </a>
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">3MIC-Analyse de données</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./TP1-InitR-Sujet.html" rel="" target="">
+ <span class="menu-text">TP1</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./TP2-StatDescrip-Sujet.html" rel="" target="">
+ <span class="menu-text">TP2</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./TP3-ACP-Sujet.html" rel="" target="">
+ <span class="menu-text">TP3</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./TP4-Kmeans-Sujet.html" rel="" target="">
+ <span class="menu-text">TP4</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./TP5-CAH-DBSCAN-Sujet.html" rel="" target="">
+ <span class="menu-text">TP5</span></a>
+  </li>  
+</ul>
+            <div class="quarto-navbar-tools ms-auto">
+</div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#données" id="toc-données" class="nav-link active" data-scroll-target="#données"><span class="header-section-number">1</span> Données</a></li>
+  <li><a href="#présentation-de-ggplot2" id="toc-présentation-de-ggplot2" class="nav-link" data-scroll-target="#présentation-de-ggplot2"><span class="header-section-number">2</span> Présentation de <code>ggplot2</code></a></li>
+  <li><a href="#etude-statistique-unidimensionnelle" id="toc-etude-statistique-unidimensionnelle" class="nav-link" data-scroll-target="#etude-statistique-unidimensionnelle"><span class="header-section-number">3</span> Etude statistique unidimensionnelle</a>
+  <ul class="collapse">
+  <li><a href="#pour-une-variable-qualitative" id="toc-pour-une-variable-qualitative" class="nav-link" data-scroll-target="#pour-une-variable-qualitative"><span class="header-section-number">3.1</span> Pour une variable qualitative</a></li>
+  <li><a href="#pour-une-variable-quantitative" id="toc-pour-une-variable-quantitative" class="nav-link" data-scroll-target="#pour-une-variable-quantitative"><span class="header-section-number">3.2</span> Pour une variable quantitative</a></li>
+  </ul></li>
+  <li><a href="#statistiques-descriptives-bidimensionnelles" id="toc-statistiques-descriptives-bidimensionnelles" class="nav-link" data-scroll-target="#statistiques-descriptives-bidimensionnelles"><span class="header-section-number">4</span> Statistiques descriptives bidimensionnelles</a>
+  <ul class="collapse">
+  <li><a href="#entre-2-variables-quantitatives" id="toc-entre-2-variables-quantitatives" class="nav-link" data-scroll-target="#entre-2-variables-quantitatives"><span class="header-section-number">4.1</span> Entre 2 variables quantitatives</a></li>
+  <li><a href="#entre-une-variable-quantitative-et-une-variable-qualitative" id="toc-entre-une-variable-quantitative-et-une-variable-qualitative" class="nav-link" data-scroll-target="#entre-une-variable-quantitative-et-une-variable-qualitative"><span class="header-section-number">4.2</span> Entre une variable quantitative et une variable qualitative</a></li>
+  <li><a href="#entre-deux-variables-qualitatives" id="toc-entre-deux-variables-qualitatives" class="nav-link" data-scroll-target="#entre-deux-variables-qualitatives"><span class="header-section-number">4.3</span> Entre deux variables qualitatives</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">TP2 - Statistique Descriptive - Correction</h1>
+<p class="subtitle lead">3MIC - 2026-2027</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<p>Ce TP a pour objectif de mener l’étude descriptive uni- et bi-dimensionnelle du jeu de données <code>DataGym3MIC</code> disponible sous Moodle. Vous rédigerez les réponses et vos observations dans le script en .qmd du TP au fur et à mesure. Vous pourrez compiler votre script à la fin du TP pour obtenir un compte-rendu du TP.</p>
+<p><em>Remarque : pensez à enlever les “#|eval: false” au fur et à mesure de l’avancement dans le TP pour avoir les résultats dans votre compte-rendu final de TP.</em></p>
+<section id="données" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Données</h1>
+<p>On va étudier le jeu de données <strong>DataGym3MIC</strong> disponible sur la page moodle du cours.</p>
+<p>Commencez par récupérer ce jeu de données et sauvegardez le fichier dans votre dossier de travail. Chargez le jeu de données à l’aide de la fonction <code>read.table()</code> :</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-2_db01610d0b4beb0de0923f9ea8890280">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>gym <span class="ot">&lt;-</span> <span class="fu">read.table</span>(<span class="st">"DataGym3MIC.txt"</span>,<span class="at">header=</span><span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Vous pouvez voir les premières lignes du jeu de données à l’aide de la fonction <code>head()</code> :</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-3_9816d6ca852e78eb934457f9209ccff5">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(gym)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  gender weight height duration calories  fat water level   bmi
+1   Male   88.3   1.71     1.69     1313 12.6   3.5     3 30.20
+2 Female   74.9   1.53     1.30      883 33.9   2.1     2 32.00
+3 Female   68.1   1.66     1.11      677 33.4   2.3     2 24.71
+4   Male   53.2   1.70     0.59      532 28.8   2.1     1 18.41
+5   Male   46.1   1.79     0.64      556 29.2   2.8     1 14.39
+6 Female   58.0   1.68     1.59     1116 15.5   2.7     3 20.55</code></pre>
+</div>
+</div>
+<p>Le jeu de données <strong>DataGym3MIC</strong> fournit un aperçu détaillé des routines d’exercice, des attributs physiques et des mesures de la condition physique de <span class="math inline">\(973\)</span> membres d’une salle de sport. Chaque membre est décrit par les variables suivantes :</p>
+<ul>
+<li><em>gender</em> : son sexe (<em>Female</em> pour une femme, <em>Male</em> pour un homme),</li>
+<li><em>weight</em> : son poids (en kg),</li>
+<li><em>height</em> : sa taille (en m),</li>
+<li><em>duration</em> : la durée de chaque séance d’entraînement (en heures),</li>
+<li><em>calories</em> : le total des calories brûlées au cours de chaque séance,</li>
+<li><em>fat</em> : son pourcentage de graisse corporelle,</li>
+<li><em>water</em> : sa consommation quotidienne d’eau pendant les séances d’entraînement (en litres),</li>
+<li><em>level</em> : son niveau d’expérience, de débutant (1) à expert (3),</li>
+<li><em>bmi</em> : son indice de masse corporelle (IMC), calculé à partir de la taille et du poids.</li>
+</ul>
+<p><strong>Question :</strong> Contrôlez la dimension du jeu de données (c’est-à-dire le nombre d’individus et le nombre de variables). Vous pouvez vous aider des fonctions <code>dim()</code>, <code>nrow()</code>et <code>ncol()</code>.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-4_29c89e79be86f8c4a3132dd7955ff571">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-5_08fab1bff21542627aa0ff4d61783fbc">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(gym)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 973   9</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(gym)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 973</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ncol</span>(gym)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9</code></pre>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> Contrôlez que l’objet <code>gym</code> est bien de type data.frame (commande <code>is.data.frame()</code>).</p>
+<p>Remarquons que l’on peut obtenir les noms des variables grâce à la commande <code>names(gym)</code> ou <code>colnames(gym)</code>. Plus largement, on peut utiliser la commande <code>attributes()</code>.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-6_6942070de529a682a463372a77244bdf">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-7_017b7a97a45152dbef9403827caa9014">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.data.frame</span>(gym)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(gym)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "gender"   "weight"   "height"   "duration" "calories" "fat"      "water"   
+[8] "level"    "bmi"     </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(gym)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "gender"   "weight"   "height"   "duration" "calories" "fat"      "water"   
+[8] "level"    "bmi"     </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">attributes</span>(gym)<span class="sc">$</span>names</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "gender"   "weight"   "height"   "duration" "calories" "fat"      "water"   
+[8] "level"    "bmi"     </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">attributes</span>(gym)<span class="sc">$</span>class</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "data.frame"</code></pre>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> Quelle est la nature de chaque variable ? Vous pouvez vous aider de la commande <code>str()</code>.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-8_2508b567ec4c7c410b0297c54025dc98">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-9_a3ba82880e4ca4f87f9e8a5c6df54caa">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(gym)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   973 obs. of  9 variables:
+ $ gender  : chr  "Male" "Female" "Female" "Male" ...
+ $ weight  : num  88.3 74.9 68.1 53.2 46.1 ...
+ $ height  : num  1.71 1.53 1.66 1.7 1.79 1.68 1.72 1.51 1.94 1.84 ...
+ $ duration: num  1.69 1.3 1.11 0.59 0.64 1.59 1.49 1.27 1.03 1.08 ...
+ $ calories: int  1313 883 677 532 556 1116 1385 895 719 808 ...
+ $ fat     : num  12.6 33.9 33.4 28.8 29.2 15.5 21.3 30.6 28.9 29.7 ...
+ $ water   : num  3.5 2.1 2.3 2.1 2.8 2.7 2.3 1.9 2.6 2.7 ...
+ $ level   : int  3 2 2 1 1 3 2 2 2 1 ...
+ $ bmi     : num  30.2 32 24.7 18.4 14.4 ...</code></pre>
+</div>
+</div>
+</div>
+</div>
+<p>On voit ici que les variables sont de différentes natures :</p>
+<ul>
+<li>La variable <em>gender</em> est une variable <em>qualitative nominale</em></li>
+<li>La variable <em>level</em> est une variable <em>qualitative ordinale</em> (bien que codée par des entiers 1, 2, 3 dans le fichier !)</li>
+<li>Les autres variables sont <em>quantitatives</em></li>
+</ul>
+<p>Attention, il faut bien préciser à R les variables qui doivent être considérées comme qualitatives. On utilise donc la fonction <code>factor()</code> sur les variables <em>gender</em> et <em>level</em>. On va aussi en profiter pour renommer les modalités de la variable <em>gender</em> en <code>femme</code> et <code>homme</code>, et celles de la variable <em>level</em> en <code>debutant</code>, <code>interm</code> et <code>expert</code>.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-10_8fd6cf9e221382b7373186562fc8be27">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>gym<span class="sc">$</span>gender<span class="ot">&lt;-</span><span class="fu">factor</span>(gym<span class="sc">$</span>gender,<span class="at">labels=</span><span class="fu">c</span>(<span class="st">"femme"</span>,<span class="st">"homme"</span>))</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>gym<span class="sc">$</span>level<span class="ot">&lt;-</span><span class="fu">factor</span>(gym<span class="sc">$</span>level,<span class="at">labels=</span><span class="fu">c</span>(<span class="st">"debutant"</span>,<span class="st">"interm"</span>,<span class="st">"expert"</span>))</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(gym)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  gender weight height duration calories  fat water    level   bmi
+1  homme   88.3   1.71     1.69     1313 12.6   3.5   expert 30.20
+2  femme   74.9   1.53     1.30      883 33.9   2.1   interm 32.00
+3  femme   68.1   1.66     1.11      677 33.4   2.3   interm 24.71
+4  homme   53.2   1.70     0.59      532 28.8   2.1 debutant 18.41
+5  homme   46.1   1.79     0.64      556 29.2   2.8 debutant 14.39
+6  femme   58.0   1.68     1.59     1116 15.5   2.7   expert 20.55</code></pre>
+</div>
+</div>
+<p>On peut obtenir un résumé rapide du jeu de données à l’aide de la fonction <code>summary()</code></p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-11_a2df0801c71dadf3456c876c0beaf9cb">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(gym)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   gender        weight           height         duration        calories     
+ femme:462   Min.   : 40.00   Min.   :1.500   Min.   :0.500   Min.   : 303.0  
+ homme:511   1st Qu.: 58.10   1st Qu.:1.620   1st Qu.:1.040   1st Qu.: 720.0  
+             Median : 70.00   Median :1.710   Median :1.260   Median : 893.0  
+             Mean   : 73.85   Mean   :1.723   Mean   :1.256   Mean   : 905.4  
+             3rd Qu.: 86.00   3rd Qu.:1.800   3rd Qu.:1.460   3rd Qu.:1076.0  
+             Max.   :129.90   Max.   :2.000   Max.   :2.000   Max.   :1783.0  
+      fat            water            level          bmi       
+ Min.   :10.00   Min.   :1.500   debutant:376   Min.   :12.32  
+ 1st Qu.:21.30   1st Qu.:2.200   interm  :406   1st Qu.:20.11  
+ Median :26.20   Median :2.600   expert  :191   Median :24.16  
+ Mean   :24.98   Mean   :2.627                  Mean   :24.91  
+ 3rd Qu.:29.30   3rd Qu.:3.100                  3rd Qu.:28.56  
+ Max.   :35.00   Max.   :3.700                  Max.   :49.84  </code></pre>
+</div>
+</div>
+</section>
+<section id="présentation-de-ggplot2" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Présentation de <code>ggplot2</code></h1>
+<p>Avant de commencer l’analyse uni- et bi-dimensionnelle du jeu de données, on va ici donner quelques notions sur les graphiques avec <code>ggplot2</code> pour comprendre la suite.</p>
+<p><a href="https://ggplot2.tidyverse.org/" target="_blank"><strong>ggplot2</strong></a> est une extension dédiée aux graphiques. Elle est basée sur une syntaxe particulière mais robuste et efficace pour la construction de graphiques complexes. Elle part du principe (comme tout package de <code>tidyverse</code>) que les données relatives au graphique sont stockées dans un tableau (data.frame ou tibble).</p>
+<p>Un graphique en <code>ggplot2</code> s’initialise avec la fonction <code>ggplot()</code> qui prend en argument le jeu de données étudié. Par exemple,</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-12_031bd2ea94a71a480eb1a90de5dd595d">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>gEx <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data=</span>gym)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Pour l’instant, on ne voit rien mais pourtant l’objet <code>gEx</code> contient des informations:</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-13_bf700e0ee383f1e7f3dd0836603c46a8">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(gEx)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>data: gender, weight, height, duration, calories, fat, water, level,
+  bmi [973x9]
+faceting:  &lt;empty&gt; </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(gEx)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>NULL</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>gEx<span class="sc">$</span>layers</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>list()</code></pre>
+</div>
+</div>
+<p>mais pour l’instant son <code>layers</code> est vide.</p>
+<p>On ajoute ensuite des éléments graphiques, appelés <code>geom</code>, à l’objet graphique grâce à l’opérateur <code>+</code> et on précise à l’aide de la fonction <code>aes()</code> les données à utiliser en argument du <code>geom</code>. Par exemple, si on veut tracer le nuage de points entre les variables <code>duration</code> et <code>calories</code> :</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-14_3f7fb4d3de5add3fca44b96fbef081a1">
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>gym,<span class="fu">aes</span>(<span class="at">x=</span>duration,<span class="at">y=</span>calories))<span class="sc">+</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_point</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<p>Parmi les <code>geom</code> les plus utilisés, on peut citer</p>
+<ul>
+<li><code>geom_point()</code> : nuage de points</li>
+<li><code>geom_line()</code> : trace des lignes</li>
+<li><code>geom_bar()</code> : représentation en bâtons</li>
+<li><code>geom_boxplot()</code> : boxplot</li>
+<li><code>geom_violin()</code> : violin plot</li>
+<li><code>geom_histogram()</code> : histogramme</li>
+<li><code>geom_density()</code> : densité</li>
+<li><code>geom_smooth()</code></li>
+</ul>
+<p>On peut ajouter un <strong>mappage</strong>, c’est à dire une mise en relation entre un attribut graphique d’un <code>geom</code> et une variable du tableau de données. Par exemple, on peut mettre des couleurs à un nuage de points en fonction d’une variable qualitative, … Il faut bien distinguer un mappage d’une modification d’un attribut graphique sans lien avec une variable. Une règle importante à retenir est donc</p>
+<ul>
+<li>pour définir un mappage (relation entre les valeurs d’une variable et un attribut graphique), on le déclare dans <code>aes()</code></li>
+<li>pour modifier un attribut graphique de la même manière pour tous les points, on le définit en-dehors de la fonction <code>aes()</code>.</li>
+</ul>
+<p>Par exemple,</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-15_b11cad2a3ca866571cd8279c28c841dc">
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>gym)<span class="sc">+</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x=</span>duration,<span class="at">y=</span>calories,<span class="at">color=</span>level))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-16_65ce9a9cae30fefdececf6f7230095f8">
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>gym)<span class="sc">+</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x=</span>duration,<span class="at">y=</span>calories),<span class="at">color=</span><span class="st">"blue"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<p>On peut représenter plusieurs <code>geom</code> sur un même graphique simultanément, il suffit d’utiliser l’opérateur <code>+</code> pour les ajouter au fur et à mesure. Par exemple,</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-17_66e3ad1d64c0aeb2c13f6af280de01bb">
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>gym)<span class="sc">+</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_violin</span>(<span class="fu">aes</span>(<span class="at">x=</span>level,<span class="at">y=</span>calories))<span class="sc">+</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>   <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x=</span>level,<span class="at">y=</span>calories), <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">alpha =</span> <span class="fl">0.2</span>,<span class="at">position=</span><span class="st">"jitter"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<p>Les <strong>scales</strong> permettent de modifier la façon dont un attribut graphique est lié aux valeurs d’une variable. Pour les modifier, on ajoute un nouvel élément de la forme <code>scale_&lt;attribut&gt;_&lt;type&gt;</code> à l’objet graphique ggplot2 avec <code>+</code>. Les <strong>scales</strong> les plus connus sont :</p>
+<ul>
+<li><code>scale_size()</code> (avec son argument <code>range</code>) pour modifier les tailles minimales, maximales, …</li>
+<li><code>scale_x()</code> et <code>scale_y()</code> pour modifier l’axe <code>x</code>et l’axe <code>y</code> respectivement</li>
+<li><code>scale_x_continuous()</code> (resp. <code>scale_x_discrete()</code>) pour modifier l’axe des <code>x</code> dans le cas d’une variable quantitative (resp. une variable qualitative)</li>
+<li><code>scale_y_continuous()</code> (resp. <code>scale_y_discrete()</code>) pour modifier l’axe des <code>y</code> dans le cas d’une variable quantitative (resp. une variable qualitative)</li>
+<li><code>scale_color()</code> pour modifier les couleurs de dessin</li>
+<li><code>scale_fill()</code> pour modifier les couleurs de remplissage</li>
+</ul>
+<p>Pour les couleurs, on peut spécifier un gradient de couleur sur une variable quantitative avec <code>scale_color_gradient()</code>, modifier manuellement la palette de couleur avec <code>scale_color_manual()</code>, faire appel à une palette de couleur prédéfinie (par exemple en utilisant le package <a href="&quot;https://cran.r-project.org/web/packages/viridis/vignettes/intro-to-viridis.html&quot;" target="_blank">viridis</a> avec <code>scale_color_viridis</code>, en s’appuyant sur les palettes disponibles dans <a href="https://colorbrewer2.org/#type=sequential&amp;scheme=BuGn&amp;n=3" target="_blank">ColorBrewer</a> avec <code>scale_color_brewer()</code>), …</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-18_cc9b6f46f293c51e2aa3f50183ccffd6">
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>gym)<span class="sc">+</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x=</span>duration,<span class="at">y=</span>calories,<span class="at">size=</span>fat,<span class="at">color=</span>gender))<span class="sc">+</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size</span>(<span class="st">"Graisse (%)"</span>, <span class="at">range =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">2</span>),<span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">10</span>,<span class="dv">35</span>,<span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="st">"Durée (h)"</span>,<span class="at">limits=</span><span class="fu">c</span>(<span class="fl">0.5</span>,<span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="st">"Calories"</span>,<span class="at">limits=</span><span class="fu">c</span>(<span class="dv">300</span>,<span class="dv">1800</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<p>Remarque : on peut modifier certains éléments avec une commande spécifique comme</p>
+<ul>
+<li><code>ggtitle()</code> pour modifier le titre</li>
+<li><code>xlab()</code>et <code>ylab()</code> pour modifier l’intituler de l’axe des abscisses et des ordonnées respectivement</li>
+</ul>
+<p>En bref, les possibles avec <code>ggplot2</code> sont infinis car de nombreux éléments sont personnalisables. Voici quelques références pour les graphiques en <code>ggplot2</code> parmi les nombreuses ressources disponibles sur le web :</p>
+<ul>
+<li>Le livre <a href="https://link.springer.com/book/10.1007/978-0-387-98141-3" target="_blank"><em>Ggplot2: Elegant Graphics for Data Analysis</em></a> de H. Wickham.</li>
+<li>Le <a href="&quot;https://ggplot2.tidyverse.org/&quot;" target="_blank">site web de ggplot2</a></li>
+<li><a href="https://www.r-graph-gallery.com/ggplot2-package.html" target="_blank">The R Graph Gallery</a></li>
+<li><a href="https://thinkr.fr/pdf/ggplot2-french-cheatsheet.pdf" target="_blank">The Cheat Sheet de ggplot 2</a></li>
+</ul>
+</section>
+<section id="etude-statistique-unidimensionnelle" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Etude statistique unidimensionnelle</h1>
+<section id="pour-une-variable-qualitative" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="pour-une-variable-qualitative"><span class="header-section-number">3.1</span> Pour une variable qualitative</h2>
+<p>Nous nous intéressons dans cette partie aux deux variables qualitatives <strong>gender</strong> et <strong>level</strong>.</p>
+<p><strong>Question :</strong> A l’aide des commandes <code>table()</code>, <code>summary()</code> et <code>levels()</code>, donnez un résumé de la variable <strong>gender</strong>. Quelles sont les modalités du facteur ?</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-19_275fbef981bfda36d3ef848fae760e83">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-20_149cd081224fea33a6efe900291a806e">
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(gym<span class="sc">$</span>gender)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+femme homme 
+  462   511 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(gym<span class="sc">$</span>gender)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>femme homme 
+  462   511 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(gym<span class="sc">$</span>gender)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "femme" "homme"</code></pre>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> A l’aide du code suivant, résumez graphiquement la variable <strong>gender</strong> par une représentation par secteurs ou un diagramme en barres. Interprétez les résultats.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-21_8ee65f3219c63ff2f4f3ca84333264d2">
+<div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>g1<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym, <span class="fu">aes</span>(<span class="at">x=</span>gender))<span class="sc">+</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>()<span class="sc">+</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>)<span class="sc">+</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Effectifs"</span>)</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>g2<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym, <span class="fu">aes</span>(<span class="at">x =</span> gender)) <span class="sc">+</span></span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="fu">aes</span>(<span class="at">y =</span> (<span class="fu">after_stat</span>(count))<span class="sc">/</span><span class="fu">sum</span>(<span class="fu">after_stat</span>(count))))<span class="sc">+</span></span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">""</span>)<span class="sc">+</span></span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Frequences"</span>)</span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">group =</span> <span class="fu">levels</span>(gym<span class="sc">$</span>gender),</span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">value =</span> <span class="fu">as.vector</span>(<span class="fu">table</span>(gym<span class="sc">$</span>gender))<span class="sc">/</span><span class="fu">nrow</span>(gym))</span>
+<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a>g3<span class="ot">&lt;-</span><span class="fu">ggplot</span>(df, <span class="fu">aes</span>(<span class="at">x=</span><span class="st">""</span>, <span class="at">y=</span>value, <span class="at">fill=</span>group))<span class="sc">+</span></span>
+<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">width =</span> <span class="dv">1</span>, <span class="at">stat =</span> <span class="st">"identity"</span>)<span class="sc">+</span></span>
+<span id="cb48-14"><a href="#cb48-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_polar</span>(<span class="st">"y"</span>, <span class="at">start=</span><span class="dv">0</span>)<span class="sc">+</span></span>
+<span id="cb48-15"><a href="#cb48-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"bottom"</span>)</span>
+<span id="cb48-16"><a href="#cb48-16" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(g3,g1,g2,<span class="at">ncol=</span><span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’échantillon est pratiquement équilibré entre les deux modalités : environ <span class="math inline">\(47\%\)</span> de femmes et <span class="math inline">\(53\%\)</span> d’hommes.</p>
+</div>
+</div>
+<p><strong>Question :</strong> La variable <strong>level</strong> est une variable qualitative ordinale. On peut donc utiliser les effectifs cumulés et les fréquences cumulées. Pour tracer les fréquences cumulées, il faut que l’ordre des modalités soit bien compris par R. Ici, on s’assure que les modalités sont bien ordonnées en <em>debutant</em>, <em>interm</em> et <em>expert</em> (c’est déjà le cas ici, mais la fonction <code>fct_relevel()</code> permet de réorganiser les modalités si besoin). A l’aide des codes suivants, étudiez la variable <strong>level</strong>.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-22_3eec6870480bb7a0b33cec5536122b46">
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>gym<span class="sc">$</span>level <span class="ot">&lt;-</span> <span class="fu">fct_relevel</span>(gym<span class="sc">$</span>level,<span class="st">"debutant"</span>,<span class="st">"interm"</span>,<span class="st">"expert"</span>)</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>EffLevel<span class="ot">=</span><span class="fu">as.vector</span>(<span class="fu">table</span>(gym<span class="sc">$</span>level))</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>FreqLevel<span class="ot">=</span> <span class="fu">data.frame</span>(<span class="at">Eff =</span> EffLevel,</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>                     <span class="at">Freq =</span> EffLevel<span class="sc">/</span><span class="fu">length</span>(gym<span class="sc">$</span>level),   <span class="at">FreqCumul=</span><span class="fu">cumsum</span>(EffLevel)<span class="sc">/</span><span class="fu">length</span>(gym<span class="sc">$</span>level))</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(FreqLevel)<span class="ot">&lt;-</span><span class="fu">levels</span>(gym<span class="sc">$</span>level)</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(FreqLevel,</span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">'Description de la variable level'</span>,</span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">booktabs =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>             <span class="at">digits=</span><span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="table table-sm table-striped small">
+<caption>Description de la variable level</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Eff</th>
+<th style="text-align: right;">Freq</th>
+<th style="text-align: right;">FreqCumul</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">debutant</td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">0.386</td>
+<td style="text-align: right;">0.386</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">interm</td>
+<td style="text-align: right;">406</td>
+<td style="text-align: right;">0.417</td>
+<td style="text-align: right;">0.804</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">expert</td>
+<td style="text-align: right;">191</td>
+<td style="text-align: right;">0.196</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-23_e5f408bb1776ebd8263fb4557fef0451">
+<div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">level =</span> <span class="fu">levels</span>(gym<span class="sc">$</span>level),</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>      <span class="at">value =</span> <span class="fu">table</span>(gym<span class="sc">$</span>level),</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>      <span class="at">valuecumul =</span> <span class="dv">100</span> <span class="sc">*</span><span class="fu">cumsum</span>(<span class="fu">prop.table</span>(<span class="fu">table</span>(gym<span class="sc">$</span>level))))</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>level <span class="ot">&lt;-</span> <span class="fu">fct_relevel</span>(df<span class="sc">$</span>level, <span class="st">"debutant"</span>, <span class="st">"interm"</span>, <span class="st">"expert"</span>)</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(df, <span class="at">freq =</span> df<span class="sc">$</span>value.Freq<span class="sc">/</span><span class="fu">nrow</span>(gym))</span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>g1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(gym) <span class="sc">+</span></span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="fu">aes</span>(<span class="at">x =</span> level)) <span class="sc">+</span></span>
+<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Effectifs"</span>)<span class="sc">+</span></span>
+<span id="cb50-10"><a href="#cb50-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">"level"</span>)</span>
+<span id="cb50-11"><a href="#cb50-11" aria-hidden="true" tabindex="-1"></a>g2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(gym) <span class="sc">+</span></span>
+<span id="cb50-12"><a href="#cb50-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="fu">aes</span>(<span class="at">x =</span> level, <span class="at">y =</span> <span class="fu">after_stat</span>(prop), <span class="at">group =</span> <span class="dv">1</span>))<span class="sc">+</span></span>
+<span id="cb50-13"><a href="#cb50-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Frequences"</span>)<span class="sc">+</span></span>
+<span id="cb50-14"><a href="#cb50-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">"level"</span>)</span>
+<span id="cb50-15"><a href="#cb50-15" aria-hidden="true" tabindex="-1"></a>g3 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(df, <span class="fu">aes</span>(<span class="at">x =</span> level, <span class="at">y =</span> valuecumul))<span class="sc">+</span></span>
+<span id="cb50-16"><a href="#cb50-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>)<span class="sc">+</span></span>
+<span id="cb50-17"><a href="#cb50-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Fréquences cumulées"</span>)</span>
+<span id="cb50-18"><a href="#cb50-18" aria-hidden="true" tabindex="-1"></a>g4 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(df, <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">""</span>, <span class="at">y =</span> freq, <span class="at">fill =</span> level))<span class="sc">+</span></span>
+<span id="cb50-19"><a href="#cb50-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">width =</span> <span class="dv">1</span>, <span class="at">stat =</span> <span class="st">"identity"</span>)<span class="sc">+</span></span>
+<span id="cb50-20"><a href="#cb50-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_polar</span>(<span class="st">"y"</span>, <span class="at">start =</span> <span class="dv">0</span>)</span>
+<span id="cb50-21"><a href="#cb50-21" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(g1, g2, g3, g4, <span class="at">ncol =</span> <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les niveaux débutant et intermédiaire sont à peu près aussi représentés (environ <span class="math inline">\(39\%\)</span> et <span class="math inline">\(42\%\)</span> respectivement) alors que les experts ne représentent qu’environ <span class="math inline">\(20\%\)</span> des membres. Ainsi, environ <span class="math inline">\(80\%\)</span> des membres ont un niveau au plus intermédiaire.</p>
+</div>
+</div>
+</section>
+<section id="pour-une-variable-quantitative" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="pour-une-variable-quantitative"><span class="header-section-number">3.2</span> Pour une variable quantitative</h2>
+<p>Pour cette section, on se focalise sur la variable <strong>calories</strong>.</p>
+<section id="indicateurs-statistiques" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="indicateurs-statistiques"><span class="header-section-number">3.2.1</span> Indicateurs statistiques</h3>
+<p><strong>Question :</strong> Que calculent les commandes <code>mean()</code>, <code>median()</code>, <code>var()</code>, <code>sd()</code>, <code>range()</code> ? Calculez l’étendue des données.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-24_0181a226d2262c596936d0bab6397da8">
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-25_1e134f1e639f6f234ccb59db98094fa4">
+<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(gym<span class="sc">$</span>calories)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 905.4224</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(gym<span class="sc">$</span>calories)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 893</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">var</span>(gym<span class="sc">$</span>calories)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 74333.4</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(gym<span class="sc">$</span>calories)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 272.6415</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>a<span class="ot">&lt;-</span><span class="fu">range</span>(gym<span class="sc">$</span>calories)</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>a[<span class="dv">2</span>]<span class="sc">-</span>a[<span class="dv">1</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1480</code></pre>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> Etudiez les sorties des commandes <code>summary(gym$calories)</code> et <code>quantile(gym$calories)</code>. Donnez également l’écart interquartile et les valeurs adjacentes.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-26_5d756cbaccf3eb650e56245e3ed733cf">
+<div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-27_88f06c7a16846b5a28dfb07861e09089">
+<div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(gym<span class="sc">$</span>calories)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  303.0   720.0   893.0   905.4  1076.0  1783.0 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(gym<span class="sc">$</span>calories)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  0%  25%  50%  75% 100% 
+ 303  720  893 1076 1783 </code></pre>
+</div>
+</div>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-28_2a8f0f514eacee8c64af618ab0e78d5b">
+<div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>q.Cal <span class="ot">&lt;-</span> <span class="fu">quantile</span>(<span class="at">x =</span> gym<span class="sc">$</span>calories, <span class="at">probs=</span><span class="fu">c</span>(.<span class="dv">25</span>,.<span class="dv">75</span>), <span class="at">names=</span><span class="cn">FALSE</span>)</span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a><span class="fu">diff</span>(q.Cal)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 356</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>L<span class="ot">=</span>q.Cal <span class="sc">+</span> <span class="fu">diff</span>(q.Cal) <span class="sc">*</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.5</span>,<span class="fl">1.5</span>) ; L</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  186 1610</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="co"># valeur adjacente inférieure :</span></span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="fu">min</span>(gym<span class="sc">$</span>calories[gym<span class="sc">$</span>calories<span class="sc">&gt;=</span>L[<span class="dv">1</span>]])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 303</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># valeur adjacente supérieure :</span></span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(gym<span class="sc">$</span>calories[gym<span class="sc">$</span>calories<span class="sc">&lt;=</span>L[<span class="dv">2</span>]])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1598</code></pre>
+</div>
+</div>
+<p>La valeur adjacente inférieure est le minimum (<span class="math inline">\(303\)</span>) : il n’y a pas de valeur atypique “basse”. En revanche, <span class="math inline">\(10\)</span> séances dépassent la valeur adjacente supérieure (<span class="math inline">\(1598\)</span> calories).</p>
+</div>
+</div>
+</section>
+<section id="représentations-graphiques" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="représentations-graphiques"><span class="header-section-number">3.2.2</span> Représentations graphiques</h3>
+<p>Le but de la statistique exploratoire est de synthétiser, résumer et structurer l’information contenue dans des données. On utilise pour cela des représentations de données sous forme de graphiques.</p>
+<p><strong>Question :</strong> On peut utiliser la représentation par histogramme. Tapez <code>H&lt;-hist(gym$calories)</code> et commentez les différents attributs de <code>H</code>.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-29_af1e34974388dde3246857a62823bcb2">
+<div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-30_9b4b497f04ab6860bc8334be2879f6d3">
+<div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>H<span class="ot">&lt;-</span><span class="fu">hist</span>(gym<span class="sc">$</span>calories)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-30-1.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="fu">attributes</span>(H)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$names
+[1] "breaks"   "counts"   "density"  "mids"     "xname"    "equidist"
+
+$class
+[1] "histogram"</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>H</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$breaks
+ [1]  300  400  500  600  700  800  900 1000 1100 1200 1300 1400 1500 1600 1700
+[16] 1800
+
+$counts
+ [1]  19  61  52  85 127 153 143 108  93  47  42  23  10   6   4
+
+$density
+ [1] 1.952724e-04 6.269270e-04 5.344296e-04 8.735868e-04 1.305242e-03
+ [6] 1.572456e-03 1.469681e-03 1.109969e-03 9.558068e-04 4.830421e-04
+[11] 4.316547e-04 2.363823e-04 1.027749e-04 6.166495e-05 4.110997e-05
+
+$mids
+ [1]  350  450  550  650  750  850  950 1050 1150 1250 1350 1450 1550 1650 1750
+
+$xname
+[1] "gym$calories"
+
+$equidist
+[1] TRUE
+
+attr(,"class")
+[1] "histogram"</code></pre>
+</div>
+</div>
+</div>
+</div>
+<p>Pour tracer un histogramme avec <code>ggplot2</code>, on pouvez utiliser le code suivant. Commentez.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-31_0912404ce7ba82b4dc4e58d69584b428">
+<div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>g1<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>calories))<span class="sc">+</span></span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins=</span><span class="dv">15</span>,<span class="at">color=</span><span class="st">"black"</span>,<span class="at">fill=</span><span class="st">"white"</span>)<span class="sc">+</span></span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Histo. des effectifs"</span>)<span class="sc">+</span></span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Frequency"</span>)<span class="sc">+</span><span class="fu">xlab</span>(<span class="st">"calories"</span>)</span>
+<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a>g2<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>calories))<span class="sc">+</span></span>
+<span id="cb81-6"><a href="#cb81-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="fu">aes</span>(<span class="at">y=</span><span class="fu">after_stat</span>(density)),<span class="at">bins=</span><span class="dv">15</span>,<span class="at">color=</span><span class="st">"black"</span>, <span class="at">fill=</span><span class="st">"white"</span>)<span class="sc">+</span></span>
+<span id="cb81-7"><a href="#cb81-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">"Histo. des frequences"</span>)<span class="sc">+</span></span>
+<span id="cb81-8"><a href="#cb81-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Density"</span>)<span class="sc">+</span><span class="fu">xlab</span>(<span class="st">"calories"</span>)</span>
+<span id="cb81-9"><a href="#cb81-9" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(g1,g2,<span class="at">ncol=</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-31-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<p><strong>Question :</strong> A l’aide du code suivant, représentez un boxplot de la variable <strong>calories</strong>. Que remarquez-vous ? Comparez avec les valeurs adjacentes calculées précédemment.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-32_e33a526aa204ad4ee193b13b1f6611ca">
+<div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">y=</span>calories))<span class="sc">+</span></span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-32-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-important no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Pour tracer les boxplots de toutes les variables quantitatives en même temps, il faut tout d’abord réorganiser le jeu de données. Il faut une variable qualitative pour <code>x</code> contenant le nom des variables quantitatives et <code>y</code> les valeurs numériques. Pour cela on utilise par exemple la fonction <code>melt()</code> :</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-33_6ed5fd6c7c2c8984178b9ca5eaf894b7">
+<div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(gym)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  gender weight height duration calories  fat water    level   bmi
+1  homme   88.3   1.71     1.69     1313 12.6   3.5   expert 30.20
+2  femme   74.9   1.53     1.30      883 33.9   2.1   interm 32.00
+3  femme   68.1   1.66     1.11      677 33.4   2.3   interm 24.71
+4  homme   53.2   1.70     0.59      532 28.8   2.1 debutant 18.41
+5  homme   46.1   1.79     0.64      556 29.2   2.8 debutant 14.39
+6  femme   58.0   1.68     1.59     1116 15.5   2.7   expert 20.55</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a>gymaux<span class="ot">&lt;-</span><span class="fu">melt</span>(gym[,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">8</span>)])</span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(gymaux)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  variable value
+1   weight  88.3
+2   weight  74.9
+3   weight  68.1
+4   weight  53.2
+5   weight  46.1
+6   weight  58.0</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(gymaux<span class="sc">$</span>variable)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+  weight   height duration calories      fat    water      bmi 
+     973      973      973      973      973      973      973 </code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-34_e22a4134c66ade1d52bcde06aa8f28b8">
+<div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(gymaux,<span class="fu">aes</span>(<span class="at">x=</span>variable,<span class="at">y=</span>value))<span class="sc">+</span></span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-34-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les variables quantitatives ne sont pas du tout à la même échelle (la variable <em>calories</em> écrase toutes les autres). Il est préférable de regrouper les variables d’ordres de grandeur comparables pour bien observer leurs distributions :</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-35_9090990a87c904e7d76549d3a5122f7f">
+<div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>g1<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">y=</span>calories))<span class="sc">+</span></span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a>g2<span class="ot">&lt;-</span><span class="fu">ggplot</span>(<span class="fu">melt</span>(gym[,<span class="fu">c</span>(<span class="st">"weight"</span>,<span class="st">"fat"</span>,<span class="st">"bmi"</span>)]),<span class="fu">aes</span>(<span class="at">x=</span>variable,<span class="at">y=</span>value))<span class="sc">+</span></span>
+<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()<span class="sc">+</span><span class="fu">xlab</span>(<span class="st">""</span>)<span class="sc">+</span><span class="fu">ylab</span>(<span class="st">""</span>)</span>
+<span id="cb90-5"><a href="#cb90-5" aria-hidden="true" tabindex="-1"></a>g3<span class="ot">&lt;-</span><span class="fu">ggplot</span>(<span class="fu">melt</span>(gym[,<span class="fu">c</span>(<span class="st">"height"</span>,<span class="st">"duration"</span>,<span class="st">"water"</span>)]),<span class="fu">aes</span>(<span class="at">x=</span>variable,<span class="at">y=</span>value))<span class="sc">+</span></span>
+<span id="cb90-6"><a href="#cb90-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()<span class="sc">+</span><span class="fu">xlab</span>(<span class="st">""</span>)<span class="sc">+</span><span class="fu">ylab</span>(<span class="st">""</span>)</span>
+<span id="cb90-7"><a href="#cb90-7" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(g1,g2,g3,<span class="at">ncol=</span><span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-35-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> En vous aidant de l’aide de R et des résultats de la section précédente, tapez <code>B&lt;-boxplot(gym$calories)</code> et commentez les différents attributs de <code>B</code>.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-36_0a2f0cc347458257455f81a0fcf51509">
+<div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-37_669b2dbe741e85d3782a18249274eb20">
+<div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>B<span class="ot">&lt;-</span><span class="fu">boxplot</span>(gym<span class="sc">$</span>calories)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-37-1.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb93"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>B</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>$stats
+     [,1]
+[1,]  303
+[2,]  720
+[3,]  893
+[4,] 1076
+[5,] 1598
+
+$n
+[1] 973
+
+$conf
+         [,1]
+[1,] 874.9677
+[2,] 911.0323
+
+$out
+ [1] 1688 1625 1701 1622 1725 1646 1675 1766 1634 1783
+
+$group
+ [1] 1 1 1 1 1 1 1 1 1 1
+
+$names
+[1] "1"</code></pre>
+</div>
+</div>
+<p>On retrouve dans <code>B$stats</code> la valeur adjacente inférieure, les trois quartiles et la valeur adjacente supérieure, et dans <code>B$out</code> les <span class="math inline">\(10\)</span> valeurs atypiques.</p>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="statistiques-descriptives-bidimensionnelles" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Statistiques descriptives bidimensionnelles</h1>
+<section id="entre-2-variables-quantitatives" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="entre-2-variables-quantitatives"><span class="header-section-number">4.1</span> Entre 2 variables quantitatives</h2>
+<p><strong>Question :</strong> Calculez la matrice de corrélation des variables quantitatives (commande <code>cor()</code>) ou la matrice de variance-covariance (commandes <code>var()</code> ou <code>cov()</code>). Représentez graphiquement les corrélations à l’aide de la fonction <code>corrplot()</code> de la librairie <code>corrplot</code>. Vous pourrez utiliser l’option <code>method="ellipse"</code> pour une meilleure lisibilité. Interprétez les résultats.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-38_38d300c3b4ee6310cb365af2fdd2c11e">
+<div class="sourceCode cell-code" id="cb95"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-39_8de3067fbd62da071b0d422b7db3288b">
+<div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(gym[,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">8</span>)])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>              weight      height     duration    calories        fat      water
+weight    1.00000000  0.36532120 -0.013665561  0.09544347 -0.2255116  0.3942757
+height    0.36532120  1.00000000 -0.010205897  0.08634805 -0.2355209  0.3935329
+duration -0.01366556 -0.01020590  1.000000000  0.90814038 -0.5815198  0.2834110
+calories  0.09544347  0.08634805  0.908140376  1.00000000 -0.5976152  0.3569307
+fat      -0.22551164 -0.23552094 -0.581519771 -0.59761525  1.0000000 -0.5886828
+water     0.39427571  0.39353290  0.283410977  0.35693068 -0.5886828  1.0000000
+bmi       0.85315769 -0.15946875 -0.006492647  0.05976083 -0.1192578  0.2136966
+                  bmi
+weight    0.853157690
+height   -0.159468750
+duration -0.006492647
+calories  0.059760826
+fat      -0.119257760
+water     0.213696572
+bmi       1.000000000</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cov</span>(gym[,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">8</span>)])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>               weight        height      duration    calories           fat
+weight   449.75807739  0.9895162167 -0.0994153566   551.85847   -29.9359098
+height     0.98951622  0.0163123715 -0.0004471428     3.00679    -0.1882878
+duration  -0.09941536 -0.0004471428  0.1176719687    84.93398    -1.2486336
+calories 551.85846508  3.0067898803 84.9339814498 74333.39649 -1019.8767013
+fat      -29.93590979 -0.1882877571 -1.2486335704 -1019.87670    39.1803241
+water      5.01839906  0.0301658303  0.0583483880    58.40521    -2.2115210
+bmi      120.51756977 -0.1356643414 -0.0148350787   108.52759    -4.9722417
+               water          bmi
+weight    5.01839906 120.51756977
+height    0.03016583  -0.13566434
+duration  0.05834839  -0.01483508
+calories 58.40520547 108.52758809
+fat      -2.21152101  -4.97224169
+water     0.36020635   0.85428899
+bmi       0.85428899  44.36731430</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a><span class="fu">corrplot</span>(<span class="fu">cor</span>(gym[,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">8</span>)]),<span class="at">method=</span><span class="st">"ellipse"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-39-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<p>On observe en particulier :</p>
+<ul>
+<li>une forte corrélation positive entre <em>duration</em> et <em>calories</em> (<span class="math inline">\(\approx 0.91\)</span>) et entre <em>weight</em> et <em>bmi</em> (<span class="math inline">\(\approx 0.85\)</span>),</li>
+<li>des corrélations négatives modérées entre <em>fat</em> et <em>duration</em>, <em>calories</em>, <em>water</em> (<span class="math inline">\(\approx -0.6\)</span>),</li>
+<li>des corrélations positives plus faibles entre <em>water</em> et <em>weight</em>, <em>height</em> (<span class="math inline">\(\approx 0.4\)</span>),</li>
+<li>quasiment pas de corrélation linéaire entre <em>duration</em> et <em>weight</em>, <em>height</em> ou <em>bmi</em>.</li>
+</ul>
+</div>
+</div>
+<p><strong>Question :</strong> Représentez graphiquement les <strong>calories</strong> en fonction de la <strong>duration</strong> à l’aide de la commande <code>geom_point()</code>. Au vu de ce graphique, les variables sont-elles corrélées ? Vous pourrez ajouter la commande <code>+geom_smooth(method="lm")</code> pour tracer la droite de régression linéaire. Est-ce cohérent avec la corrélation calculée ci-dessus ?</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-40_0bbf64cf1ec1812d645ecf9975b381b7">
+<div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-41_a2ec8392dd114c32c86695a9120db091">
+<div class="sourceCode cell-code" id="cb102"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>gym,<span class="fu">aes</span>(<span class="at">x=</span>duration,<span class="at">y=</span>calories))<span class="sc">+</span></span>
+<span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()<span class="sc">+</span></span>
+<span id="cb102-3"><a href="#cb102-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">"lm"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-41-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="entre-une-variable-quantitative-et-une-variable-qualitative" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="entre-une-variable-quantitative-et-une-variable-qualitative"><span class="header-section-number">4.2</span> Entre une variable quantitative et une variable qualitative</h2>
+<p><strong>Question :</strong> Représentez le boxplot de la variable <strong>calories</strong> pour chaque modalité de la variable qualitative <strong>gender</strong>. Même question avec <strong>level</strong>. Interprétez les résultats.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-42_100e95bb14bb34356667d8fbd844a6ca">
+<div class="sourceCode cell-code" id="cb103"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-43_eef9b77f8d16cc4c286845ccebdabbb3">
+<div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>g1<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>level,<span class="at">y=</span>calories))<span class="sc">+</span></span>
+<span id="cb104-2"><a href="#cb104-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb104-3"><a href="#cb104-3" aria-hidden="true" tabindex="-1"></a>g2<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>gender,<span class="at">y=</span>calories))<span class="sc">+</span></span>
+<span id="cb104-4"><a href="#cb104-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb104-5"><a href="#cb104-5" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(g1,g2,<span class="at">ncol=</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-43-1.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<p>Les calories brûlées augmentent nettement avec le niveau d’expérience (en particulier pour les experts), alors que leur distribution est très proche chez les femmes et les hommes.</p>
+</div>
+</div>
+<p><strong>Question :</strong> Explorez les autres combinaisons de variables quantitatives avec les variables qualitatives afin de déterminer les variables fortement liées.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-44_8bb8185aafffda567cb0026b8beb2219">
+<div class="sourceCode cell-code" id="cb105"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-45_aa2b6aac60a708b548816fb88fa13725">
+<div class="sourceCode cell-code" id="cb106"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a>g1<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>level,<span class="at">y=</span>duration))<span class="sc">+</span></span>
+<span id="cb106-2"><a href="#cb106-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb106-3"><a href="#cb106-3" aria-hidden="true" tabindex="-1"></a>g2<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>gender,<span class="at">y=</span>duration))<span class="sc">+</span></span>
+<span id="cb106-4"><a href="#cb106-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb106-5"><a href="#cb106-5" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(g1,g2,<span class="at">ncol=</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-45-1.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb107"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a>g1<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>level,<span class="at">y=</span>fat))<span class="sc">+</span></span>
+<span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb107-3"><a href="#cb107-3" aria-hidden="true" tabindex="-1"></a>g2<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>gender,<span class="at">y=</span>fat))<span class="sc">+</span></span>
+<span id="cb107-4"><a href="#cb107-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb107-5"><a href="#cb107-5" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(g1,g2,<span class="at">ncol=</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-45-2.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb108"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a>g1<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>level,<span class="at">y=</span>water))<span class="sc">+</span></span>
+<span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb108-3"><a href="#cb108-3" aria-hidden="true" tabindex="-1"></a>g2<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>gender,<span class="at">y=</span>water))<span class="sc">+</span></span>
+<span id="cb108-4"><a href="#cb108-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb108-5"><a href="#cb108-5" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(g1,g2,<span class="at">ncol=</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-45-3.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb109"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a>g1<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>level,<span class="at">y=</span>weight))<span class="sc">+</span></span>
+<span id="cb109-2"><a href="#cb109-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb109-3"><a href="#cb109-3" aria-hidden="true" tabindex="-1"></a>g2<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>gender,<span class="at">y=</span>weight))<span class="sc">+</span></span>
+<span id="cb109-4"><a href="#cb109-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb109-5"><a href="#cb109-5" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(g1,g2,<span class="at">ncol=</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-45-4.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb110"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a>g1<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>level,<span class="at">y=</span>height))<span class="sc">+</span></span>
+<span id="cb110-2"><a href="#cb110-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb110-3"><a href="#cb110-3" aria-hidden="true" tabindex="-1"></a>g2<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>gender,<span class="at">y=</span>height))<span class="sc">+</span></span>
+<span id="cb110-4"><a href="#cb110-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb110-5"><a href="#cb110-5" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(g1,g2,<span class="at">ncol=</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-45-5.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb111"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a>g1<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>level,<span class="at">y=</span>bmi))<span class="sc">+</span></span>
+<span id="cb111-2"><a href="#cb111-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb111-3"><a href="#cb111-3" aria-hidden="true" tabindex="-1"></a>g2<span class="ot">&lt;-</span><span class="fu">ggplot</span>(gym,<span class="fu">aes</span>(<span class="at">x=</span>gender,<span class="at">y=</span>bmi))<span class="sc">+</span></span>
+<span id="cb111-4"><a href="#cb111-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>()</span>
+<span id="cb111-5"><a href="#cb111-5" aria-hidden="true" tabindex="-1"></a><span class="fu">grid.arrange</span>(g1,g2,<span class="at">ncol=</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-45-6.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> A l’aide de la fonction <code>eta2()</code> de la librairie <code>BioStatR</code>, calculez le rapport de corrélation <span class="math inline">\(\eta^2\)</span> entre chaque variable quantitative et la variable <strong>gender</strong>. Commentez. Faites de même avec la variable <strong>level</strong>.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-46_cc02dbf2080fcd80240ff7497367f99a">
+<div class="sourceCode cell-code" id="cb112"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-47_aa54699bcc4e0d40b08c89eff5775aa4">
+<div class="sourceCode cell-code" id="cb113"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a>df<span class="ot">&lt;-</span><span class="fu">data.frame</span>(<span class="at">gender=</span><span class="fu">apply</span>(gym[,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">8</span>)],<span class="dv">2</span>,<span class="cf">function</span>(x){<span class="fu">eta2</span>(x,gym<span class="sc">$</span>gender)}),</span>
+<span id="cb113-2"><a href="#cb113-2" aria-hidden="true" tabindex="-1"></a><span class="at">level=</span><span class="fu">apply</span>(gym[,<span class="sc">-</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">8</span>)],<span class="dv">2</span>,<span class="cf">function</span>(x){<span class="fu">eta2</span>(x,gym<span class="sc">$</span>level)}))</span>
+<span id="cb113-3"><a href="#cb113-3" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">round</span>(df,<span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">gender</th>
+<th style="text-align: right;">level</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">weight</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">height</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">duration</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.62</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">calories</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.51</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fat</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">0.65</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">water</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bmi</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li>La variable <em>level</em> est fortement liée à <em>duration</em>, <em>calories</em> et <em>fat</em> (<span class="math inline">\(\eta^2\)</span> entre <span class="math inline">\(0.5\)</span> et <span class="math inline">\(0.65\)</span>) mais pas du tout à <em>weight</em>, <em>height</em> et <em>bmi</em> (<span class="math inline">\(\eta^2\approx 0\)</span>).</li>
+<li>La variable <em>gender</em> est modérément liée à <em>water</em>, <em>weight</em> et <em>height</em> (<span class="math inline">\(\eta^2\)</span> entre <span class="math inline">\(0.3\)</span> et <span class="math inline">\(0.45\)</span>), un peu à <em>fat</em>, et pas du tout à <em>duration</em> et <em>calories</em>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="entre-deux-variables-qualitatives" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="entre-deux-variables-qualitatives"><span class="header-section-number">4.3</span> Entre deux variables qualitatives</h2>
+<p><strong>Question :</strong> Analysez la table de contingence entre les deux variables qualitatives <strong>gender</strong> et <strong>level</strong> avec la commande <code>table()</code>. Ajoutez les effectifs marginaux avec la commande <code>addmargins()</code>.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-48_2606ca9bfc5cace2af33a4e5ee327cf5">
+<div class="sourceCode cell-code" id="cb114"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-49_7c2f4c57b496958557078ab82e891771">
+<div class="sourceCode cell-code" id="cb115"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb115-1"><a href="#cb115-1" aria-hidden="true" tabindex="-1"></a>tab.cont<span class="ot">&lt;-</span><span class="fu">table</span>(gym<span class="sc">$</span>gender,gym<span class="sc">$</span>level)</span>
+<span id="cb115-2"><a href="#cb115-2" aria-hidden="true" tabindex="-1"></a><span class="fu">addmargins</span>(tab.cont)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       
+        debutant interm expert Sum
+  femme      179    193     90 462
+  homme      197    213    101 511
+  Sum        376    406    191 973</code></pre>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Question :</strong> Calculez et représentez les profils-lignes à l’aide des fonctions <code>prop.table(..., margin = ...)</code> et <code>mosaicplot</code>. Interprétez les résultats. Faites de même avec les profils-colonnes.</p>
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-50_14bd0dd1e4ddaca86b02535bec6594be">
+<div class="sourceCode cell-code" id="cb117"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb117-1"><a href="#cb117-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A COMPLETER</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled" data-custom-style="correction" title="Correction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Correction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div class="cell" data-hash="2627-TP2-StatDescriptive-Correction_cache/html/unnamed-chunk-51_39bb044b14d6fb1ff1e0b756d13536c2">
+<div class="sourceCode cell-code" id="cb118"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.table</span>(tab.cont,<span class="at">margin=</span><span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       
+         debutant    interm    expert
+  femme 0.3874459 0.4177489 0.1948052
+  homme 0.3855186 0.4168297 0.1976517</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb120"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mosaicplot</span>(<span class="fu">table</span>(gym<span class="sc">$</span>gender,gym<span class="sc">$</span>level))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-51-1.png" class="img-fluid" width="672"></p>
+</div>
+<div class="sourceCode cell-code" id="cb121"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb121-1"><a href="#cb121-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.table</span>(tab.cont,<span class="at">margin=</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       
+         debutant    interm    expert
+  femme 0.4760638 0.4753695 0.4712042
+  homme 0.5239362 0.5246305 0.5287958</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb123"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb123-1"><a href="#cb123-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mosaicplot</span>(<span class="fu">table</span>(gym<span class="sc">$</span>level,gym<span class="sc">$</span>gender))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<p><img src="2627-TP2-StatDescriptive-Correction_files/figure-html/unnamed-chunk-51-2.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+<p>Les profils-lignes (resp. profils-colonnes) sont quasiment identiques : la répartition des niveaux d’expérience est la même chez les femmes et chez les hommes. Les deux variables qualitatives ne semblent pas liées.</p>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+</body></html>
