@@ -20,7 +20,8 @@
 -   DBSCAN
 -   Classification hiérarchique
 
-4.  Correction des TP
+
+Correction des TP
 
 -   [TP1](2627-TP1-InitR-Correction.html)
 -   [TP2](2627-TP2-StatDescriptive-Correction.html)
