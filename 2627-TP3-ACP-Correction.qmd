@@ -1,0 +1,497 @@
+---
+title: "TP3 - ACP - Correction"
+subtitle : "3MIC - 2026-2027"
+execute:
+  echo: true
+  cache: true
+  message: false
+  warning: false 
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    toc-title: Contents
+    toc-location: left
+    number-sections: true
+    css: styles.css
+---
+
+
+```{r}
+#| echo: false
+#| error: false
+#| warning: false
+
+library(corrplot)
+library(ggplot2)
+library(gridExtra)
+library(FactoMineR)
+library(factoextra)
+library(reshape2)
+```
+
+
+# Description des données
+
+Les données étudiées dans ce TP ont été recueillies à Rennes dans $112$ stations durant l'été 2001. Les 13 variables observées sont :
+
++ maxO3 : Maximum de concentration d'ozone observé sur la journée en $\mu$gr/m3
++ T9, T12, T15 : Température observée à 9, 12 et 15h
++ Ne9, Ne12, Ne15 : Nébulosité observée à 9, 12 et 15h
++ Vx9, Vx12, Vx15 : Composante E-O du vent à 9, 12 et 15h
++ vent : orientation du vent à 12h
++ pluie : occurrence ou non de précipitations
++ maxO3v : Maximum de concentration d'ozone observé la veille 
+
+On charge les données, on transforme les variables qualitatives **pluie** et **vent**, et on supprime la dernière variable que l'on n'utilisera pas dans ce TP. 
+
+```{r}
+Ozone<-read.table("Ozone.txt",header=T)
+Ozone$pluie<-as.factor(Ozone$pluie)
+Ozone$vent<-as.factor(Ozone$vent)
+Ozone<-Ozone[,-11]
+summary(Ozone)   
+```
+
+Ainsi on a un jeu de données composé de $n=112$ individus et $p=12$ variables.
+
+```{r}
+dim(Ozone)
+```
+
+
+**Question :** Pour vous familiariser avec le jeu de données, quelques statistiques descriptives ont été programmées. Commentez les résultats.
+
+
+```{r}
+ggplot(melt(Ozone[,-c(11,12)]),aes(x=variable,y=value))+
+  geom_boxplot()
+
+g1<-ggplot(Ozone,aes(x=maxO3))+
+  geom_density()
+g2<-ggplot(melt(Ozone[,c(2:4)]),aes(x=value,color=variable))+
+  geom_density()
+g3<-ggplot(melt(Ozone[,c(5:7)]),aes(x=value,color=variable))+
+  geom_density()
+g4<-ggplot(melt(Ozone[,c(8:10)]),aes(x=value,color=variable))+   geom_density()
+grid.arrange(g1,g2,g3,g4,ncol=2)
+
+ggplot(Ozone, aes(x = pluie)) +  
+  geom_bar(aes(y = (..count..)/sum(..count..)))+ylab("")+ggtitle("Frequences")
+
+quan <- as.vector(table(Ozone$vent))/nrow(Ozone)
+df <- data.frame(group = levels(Ozone$vent),value = quan)
+ggplot(df, aes(x="", y=value, fill=group))+
+  geom_bar(width = 1, stat = "identity")+ 
+  coord_polar("y", start=0)+ 
+  theme(legend.position="bottom")
+```
+
+**Question :** Représentez graphiquement les corrélations des
+variables quantitatives (vous pourrez utiliser la fonction `corrplot()`).
+Quelles sont les variables linéairement corrélées (ou non) ?
+
+```{r}
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+corrplot(cor(Ozone[,-c(11,12)]),method="ellipse")
+```
+:::
+
+# ACP centrée
+
+Dans cette section, on décide de faire une analyse en composantes principales (ACP) sur les données centrées. A l'aide de la fonction `scale()`, centrez les données. Vérifiez que les variables sont bien centrées avec `apply(...,2,mean)`.
+
+```{r}
+#| eval: false
+OzoneC<-scale(...) # A COMPLETER
+apply(OzoneC,2,mean)
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+OzoneC<-scale(Ozone[,-c(11,12)],center=TRUE,scale=FALSE)
+apply(OzoneC,2,mean)
+```
+:::
+
+## A la main
+**Question **: A l'aide de la fonction `diag()`, créez la matrice de poids $W=\frac 1 n I_n$ et la métrique $M=I_p$. 
+
+```{r}
+#| eval: false
+
+n<-nrow(OzoneC)
+p<-ncol(OzoneC)
+W<- ...
+M<- ...
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+n<-nrow(OzoneC)
+p<-ncol(OzoneC)
+W<- diag(1/n,nrow=n)
+M<- diag(1,p)
+```
+:::
+
+**Question :** Quelle matrice cherche-t-on à diagonaliser dans ce cadre en ACP ?
+Programmez cette matrice (rappelons que la multiplication matricielle est `%*%`) et diagonalisez-la à l'aide de la fonction `eigen()`.
+
+```{r}
+#| eval: false
+
+# A COMPLETER
+Gamma<- .... 
+A<-eigen(...)  
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+Gamma<-t(OzoneC)%*%W%*%OzoneC    #(n-1)*cov(OzoneC)/n   
+A<-eigen(Gamma%*%M)
+```
+:::
+
+**Question :** Que représentent les valeurs propres (`A$values`) dans ce cas ? Que représente la somme de ces valeurs propres ? Vérifiez numériquement. 
+
+```{r}
+#| eval: false
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+A$values
+sum(A$values)
+Inertie=sum(OzoneC^2)/n
+Inertie
+```
+:::
+
+**Question :** Calculez les pourcentages (cumulés ou non) d'inertie portés par chaque axe. Combien de composantes principales décidez-vous de retenir ? Vous pouvez vous aider des fonctions `sum()` et `cumsum()`. 
+
+```{r}
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+A$values/sum(A$values)
+cumsum(A$values)/sum(A$values)
+```
+:::
+
+**Question :** Que représentent les vecteurs propres (`A$vectors`) ? Construisez la matrice $C$ des composantes principales et vérifiez que la matrice $C$ est de dimension $n\times p$. Que représentent les coordonnées de la première colonne de $C$ ?
+
+```{r}
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+OzoneC%*%A$vectors
+```
+:::
+
+## Avec le package FactoMineR
+
+Rassurez-vous, nous avons programmé les étapes de l'ACP à des fins pédagogiques. En pratique, on utilise la librairie `FactoMineR`. Et on s'appuie sur la librairie `factoextra` pour les graphiques. 
+
+On commence par programmer l'ACP centrée (pas réduite, `scale.unit=F`). On peut déclarer à la fonction `PCA` des variables qualitatives et quantitatives supplémentaires, ainsi que des individus supplémentaires. Ces éléments ne sont donc pas utilisés pour calculer l'ACP mais peuvent être exploités par la suite. Ici, on déclare donc les deux variables qualitatives **pluie** et **vent**. On trace ensuite les valeurs propres avec la fonction `fviz_eig()`. 
+
+```{r}
+respca<-PCA(Ozone,quali.sup=c(11,12),scale.unit = F,graph=F)
+respca$eig
+fviz_eig(respca)
+```
+
+
+### Etude des individus 
+
+**Question :** Que contient la sortie `respca$ind$coord$` ? Comparez avec les résultats de la partie précédente ? Vérifiez visuellement à l'aide de la commande `fviz_pca_ind(respca)`.  
+
+```{r}
+fviz_pca_ind(respca,geom=c("point"))
+```
+
+**Question :** Que représentent les graphiques suivants ? Commentez. 
+
+```{r}
+fviz_pca_ind(respca,col.ind="contrib",geom=c("point"))
+fviz_pca_ind(respca,geom=c("point"),select.ind = list(cos2=0.95))
+fviz_pca_ind(respca,habillage=11,geom=c("point"))
+fviz_pca_ind(respca,habillage=12,geom=c("point"))
+```
+
+### Etude des variables
+
+**Question :** On représente le graphique des corrélations entre les variables initiales et les méta-variables. Commentez.
+
+```{r}
+plot(respca,choix="varcor")
+```
+
+**Question :** Afin de visualiser les corrélations des variables initiales avec toutes les méta-variables, utilisez la fonction `corrplot()`. Commentez. 
+
+```{r}
+corrplot(respca$var$cor,method="ellipse")
+```
+
+# ACP centrée réduite
+
+## A la main 
+
+On fait maintenant une analyse en composantes principales sur les données centrées et réduites. 
+ 
+```{r}
+s<-sqrt((n-1)*apply(OzoneC,2,var)/n)
+OzoneCR<-OzoneC%*%diag(1/s)
+```
+
+**Question :** Comparez `OzoneCR` avec `scale(Ozone[,-c(11,12)])`.
+
+```{r}
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+head(OzoneCR)
+head(scale(Ozone[,-c(11,12)]))
+```
+:::
+
+**Question :** Quelle matrice cherche-t-on à diagonaliser dans ce cadre en ACP ?
+Programmez cette matrice et diagonalisez-la à l'aide de la fonction `eigen()`.
+
+```{r}
+#| eval: false
+
+# A COMPLETER
+Gamma2<- .... 
+B<-eigen(...)  
+```
+
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+Gamma2<-t(OzoneCR)%*%W%*%OzoneCR  # (n-1)*cor(Ozone[,-c(11,12)])/n  
+B<-eigen(Gamma2%*%M)
+```
+:::
+
+**Question :** Que représentent les valeurs propres dans ce cas ? Que représente la somme de ces valeurs propres ? Vérifiez numériquement. 
+
+```{r}
+#| eval: false
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+B$values
+sum(B$values)
+Inertie=sum(OzoneCR^2)/n
+Inertie
+```
+:::
+
+**Question :** Comment peut-on obtenir les résultats de cette ACP centrée réduite à partir du tableau de données centrées. Vérifiez numériquement. 
+
+```{r}
+#| eval: false
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+V<-(n-1)*apply(OzoneC,2,var)/n
+M<-diag(1/V)
+Gamma<-t(OzoneC)%*%W%*%OzoneC 
+eigen(Gamma%*%M)
+```
+:::
+
+## Avec FactoMineR
+
+**Question :**
+On fait une ACP centrée réduite à l'aide de la fonction `PCA()` de la librairie `FactoMineR` en imposant `scale.unit=T` et on trace  les valeurs propres à l'aide de `fviz_eig()` de la librairie `factoextra`. Interprétez les résultats. 
+
+```{r}
+respca2<-PCA(Ozone,quali.sup=c(11,12),scale.unit=T,graph=F)
+respca2$eig
+fviz_eig(respca2)
+```
+
+**Question :** Représentez le graphe des individus et celui des variables à l'aide des fonctions `fviz_pca_ind()`et `fviz_pca_var()` dans le premier plan factoriel. Quelles différences remarquez-vous avec l'ACP centrée ? 
+
+```{r}
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+fviz_pca_var(respca2)
+fviz_pca_ind(respca2,geom=c("point"))
+```
+:::
+
+**Question :** Afin de visualiser les corrélations des variables intiales avec toutes les méta-variables, utilisez la fonction `corrplot()`. Commentez.
+
+```{r}
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+corrplot(respca2$var$cor,method="ellipse")
+```
+:::
+
+**Question :** Poursuivez l'exploitation des résultats en regardant d'autres plans factoriels, en exploitant l'information des variables qualitatives **pluie** et **vent**. 
+
+```{r}
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+
+- Composantes principales / variables initiales :
+
+```{r}
+fviz_pca_var(respca2,axes=c(1,2))
+fviz_pca_var(respca2,axes=c(1,3))
+```
+
+- Contributions des variables à la construction des axes principaux :
+
+```{r}
+fviz_contrib(respca2,choice="var",axes = 1)
+fviz_contrib(respca2,choice="var",axes = 2)
+fviz_contrib(respca2,choice="var",axes = 3)
+```
+
+- Projection des individus dans les plans factoriels :
+
+  + Couleur en fonction du vent
+
+```{r}
+fviz_pca_ind(respca2,habillage=11,axes=c(1,2),label="none")
+fviz_pca_ind(respca2,habillage=11,axes=c(1,3),label="none")
+```
+
+  + Couleur en fonction de la pluie
+
+```{r}
+fviz_pca_ind(respca2,habillage=12,axes=c(1,2),label="none")
+fviz_pca_ind(respca2,habillage=12,axes=c(1,3),label="none")
+```
+
+:::
+
+# ACP sur les données DataGym3MIC
+
+On met maintenant en pratique l'ACP sur le jeu de données **DataGym3MIC** étudié dans le TP2. On rappelle qu'il fournit un aperçu des routines d'exercice, des attributs physiques et des mesures de la condition physique de $n=973$ membres d'une salle de sport, décrits par les variables suivantes :
+
++ *gender* : sexe du membre (*Female* ou *Male*),
++ *weight* : poids (en kg),
++ *height* : taille (en m),
++ *duration* : durée de chaque séance d'entraînement (en heures),
++ *calories* : total des calories brûlées au cours de chaque séance,
++ *fat* : pourcentage de graisse corporelle,
++ *water* : consommation quotidienne d'eau pendant les séances d'entraînement (en litres),
++ *level* : niveau d'expérience, de débutant (1) à expert (3),
++ *bmi* : indice de masse corporelle (IMC), calculé à partir de la taille et du poids.
+
+On charge les données et on transforme les variables qualitatives **gender** et **level** comme dans le TP2.
+
+```{r}
+gym<-read.table("DataGym3MIC.txt",header=TRUE)
+gym$gender<-factor(gym$gender,labels=c("femme","homme"))
+gym$level<-factor(gym$level,labels=c("debutant","interm","expert"))
+summary(gym)
+```
+
+L'ACP sera réalisée sur les $7$ variables quantitatives ; les variables qualitatives **gender** (colonne 1) et **level** (colonne 8) seront utilisées comme variables supplémentaires pour l'interprétation.
+
+**Question :** En vous appuyant sur les résultats du TP2 (échelles et dispersions des variables, corrélations, ...), faut-il faire une ACP centrée ou une ACP centrée réduite sur ces données ? Justifiez votre réponse, éventuellement en comparant numériquement les deux ACP.
+
+```{r}
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+round(apply(gym[,-c(1,8)],2,var),3)
+respcaGymC<-PCA(gym,quali.sup=c(1,8),scale.unit=F,graph=F)
+respcaGymC$eig
+corrplot(respcaGymC$var$cor,method="ellipse")
+```
+
+Les variables quantitatives ne sont pas exprimées dans les mêmes unités et ont des variances sans commune mesure (environ $74000$ pour *calories* contre moins de $1$ pour *height*, *duration* ou *water*). L'ACP centrée est alors dominée par la variable *calories* : le premier axe porte plus de $99\%$ de l'inertie et la première composante principale est quasiment la variable *calories*. Il faut donc faire une ACP centrée réduite.
+:::
+
+**Question :** Réalisez l'ACP adaptée à l'aide de la fonction `PCA()` de la librairie `FactoMineR`. Combien de composantes principales décidez-vous de retenir ? 
+
+```{r}
+#| eval: false
+# A COMPLETER
+respcaGym<-PCA(...)
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+respcaGym<-PCA(gym,quali.sup=c(1,8),scale.unit=T,graph=F)
+respcaGym$eig
+fviz_eig(respcaGym,addlabels=TRUE)
+```
+
+L'inertie totale vaut $p=7$. Les deux premiers axes portent environ $68\%$ de l'inertie et les trois premiers environ $86\%$. On retient $3$ composantes principales (les valeurs propres suivantes sont inférieures à $1$, c'est-à-dire à l'inertie moyenne par variable).
+:::
+
+**Question :** Etudiez les corrélations entre les variables initiales et les composantes principales retenues. Interprétez les méta-variables. 
+
+```{r}
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+fviz_pca_var(respcaGym,axes=c(1,2))
+fviz_pca_var(respcaGym,axes=c(1,3))
+corrplot(respcaGym$var$cor[,1:3],method="ellipse")
+fviz_contrib(respcaGym,choice="var",axes = 1)
+fviz_contrib(respcaGym,choice="var",axes = 2)
+fviz_contrib(respcaGym,choice="var",axes = 3)
+```
+
++ La 1ère composante principale est corrélée positivement à *calories*, *duration*, *water* et négativement à *fat* : elle oppose les membres ayant des séances longues et intenses à ceux ayant un fort pourcentage de graisse.
++ La 2ème composante principale est corrélée positivement à *weight* et *bmi* (et négativement à *duration*, *calories*) : elle traduit la corpulence.
++ La 3ème composante principale est corrélée négativement à *height* (et positivement à *bmi*) : elle distingue, à poids donné, les membres grands des membres petits.
+:::
+
+**Question :** Représentez les individus dans les plans factoriels retenus en les colorant selon les modalités des variables qualitatives **gender** et **level**. Interprétez en croisant avec le graphe des variables.
+
+```{r}
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+fviz_pca_ind(respcaGym,habillage=1,axes=c(1,2),geom=c("point"))
+fviz_pca_ind(respcaGym,habillage=8,axes=c(1,2),geom=c("point"))
+fviz_pca_ind(respcaGym,habillage=1,axes=c(1,3),geom=c("point"))
+fviz_pca_ind(respcaGym,habillage=8,axes=c(1,3),geom=c("point"))
+respcaGym$quali.sup$coord[,1:3]
+```
+
++ Dans le premier plan factoriel, les experts se distinguent nettement (à droite et en bas, du côté de *duration* et *calories*), alors que débutants et intermédiaires sont plus mélangés. Cela traduit le lien fort entre *level* et les variables *duration*, *calories*, *fat* vu au TP2.
++ On observe également une séparation femmes / hommes selon la direction de *weight* et *water* (du bas à gauche vers le haut à droite), cohérente avec le lien entre *gender* et *weight*, *height*, *water*.
++ Les experts se scindent eux-mêmes en deux groupes selon le sexe.
++ Selon le 3ème axe, il n'y a pas de distinction marquée des modalités de *level* ni de *gender*.
+:::

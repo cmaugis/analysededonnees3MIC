@@ -1,0 +1,495 @@
+---
+title: "TP5 Clustering - DBSCAN et CAH - Correction"
+subtitle : "3MIC - 2026-2027"
+execute:
+  echo: true
+  cache: true
+  message: false
+  warning: false 
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    toc-title: Contents
+    toc-location: left
+    number-sections: true
+    css: styles.css
+---
+
+L'objectif de ce TP est d'illustrer les notions abordées pour la classification hiérarchique et la méthode DBSCAN. Les librairies R nécessaires pour ce TP : 
+
+```{r}
+#| echo: true
+#| error: false
+#| warning: false
+#| message: false
+
+library(mclust)
+library(clusterSim)
+library(factoextra)
+library(FactoMineR)
+library(ggplot2)
+library(reshape2)
+library(circlize)
+library(ggalluvial)
+library(viridis)
+library(dbscan)
+library(seriation)
+```
+
+# Clustering hiérarchique
+
+On reprend dans ce TP les données `DataGym3MIC` disponibles sur la page moodle du cours. On charge ici les données et on centre-réduit les variables quantitatives (toutes les variables sauf **gender** et **level**).  
+
+```{r}
+gym<-read.table("DataGym3MIC.txt",header=T)
+gym$gender = factor(gym$gender, labels = c("femme", "homme"))
+gym$level = factor(gym$level, labels = c("debutant", "interm", "expert"))
+gyminit<-gym
+gym[,-c(1,8)]<-scale(gym[,-c(1,8)],center=T,scale=T)
+head(gym)
+```
+
+On fait une ACP pour la visualisation des résultats dans la suite
+
+```{r}
+resacp<-PCA(gym,quali.sup=c(1,8), scale.unit = TRUE,graph=FALSE)
+fviz_pca_ind(resacp,geom=c("point"),habillage=8)
+```
+
+**Question **: A l'aide de la fonction `hclust()`, faites une classification hiérarchique des membres de la salle de sport avec les mesures d'agrégation `single`, `complete` et `average` respectivement. Comparez visuellement les dendrogrammes associés. Commentez. 
+
+```{r}
+#| eval: false
+
+# A COMPLETER
+hclustsingle<-hclust(...)
+hclustcomplete<-hclust(...)
+hclustaverage<-hclust(...)
+
+# Dendrogramme
+plot(hclustsingle,hang=-1,labels=FALSE)
+...
+
+fviz_dend(hclustsingle,show_labels=FALSE)
+...
+
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+
+Ajustement des trois classifications hiérarchiques à l'aide de la fonction `hclust()` : 
+    
+```{r}
+d<-dist(gym[,-c(1,8)],method="euclidean")
+hclustsingle<-hclust(d,method="single")
+hclustcomplete<-hclust(d,method="complete")
+hclustaverage<-hclust(d,method="average")
+```
+
+Visualisation des trois dendrogrammes :
+
+```{r}
+#| fig-width: 10
+#| fig-height: 4.5
+
+plot(hclustsingle,hang=-1,labels=FALSE,main="Lien single",xlab="",sub="",ylab="Hauteur")
+plot(hclustcomplete,hang=-1,labels=FALSE,main="Lien complete",xlab="",sub="",ylab="Hauteur")
+plot(hclustaverage,hang=-1,labels=FALSE,main="Lien average",xlab="",sub="",ylab="Hauteur")
+```
+
+On peut également utiliser la fonction `fviz_dend()` de la librairie `factoextra` (plus lente avec $n=973$ individus) :
+
+```{r}
+#| eval: false
+
+fviz_dend(hclustsingle,show_labels=FALSE,lwd=0.3,main="Lien single",ylab="Hauteur")
+fviz_dend(hclustcomplete,show_labels=FALSE,lwd=0.3,main="Lien complete",ylab="Hauteur")
+fviz_dend(hclustaverage,show_labels=FALSE,lwd=0.3,main="Lien average",ylab="Hauteur")
+```
+
+Le dendrogramme obtenu avec le lien `single` présente un fort effet de chaînage (les individus sont agrégés un par un à une grosse classe), ce qui le rend difficilement exploitable. Les dendrogrammes `complete` et `average` sont plus équilibrés. 
+:::
+
+**Question :** Déduisez du dendrogramme avec la mesure d'agrégation `complete` une classification en 3 classes. Vous pouvez utiliser la fonction `cutree()`. Comparez-la avec les variables **gender** et **level**. Commentez.  
+
+```{r}
+#| eval: false
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+    
+```{r}
+ClassK3<-cutree(hclustcomplete,3)
+table(ClassK3)
+
+# Comparaison avec level
+table(ClassK3,gym$level)
+adjustedRandIndex(ClassK3,gym$level)
+
+# Comparaison avec gender
+table(ClassK3,gym$gender)
+adjustedRandIndex(ClassK3,gym$gender)
+```
+
+On retrouve une classe contenant uniquement des experts, une classe composée uniquement d'hommes débutants / intermédiaires et une classe majoritairement composée de femmes débutantes / intermédiaires.  
+:::
+
+
+**Question :** Tracez la distribution des variables quantitatives de `gym` en fonction de la classification en 3 classes de la question précédente. Commentez. 
+
+```{r}
+#| eval: false
+
+df<-data.frame(gym[,-c(1,8)],Class=as.factor(ClassK3))
+df<-melt(df,id="Class")
+ggplot(df,aes(x=variable,y=value))+
+  geom_violin(aes(fill=Class))
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+df<-data.frame(gym[,-c(1,8)],Class=as.factor(ClassK3))
+df<-melt(df,id="Class")
+ggplot(df,aes(x=variable,y=value))+
+  geom_violin(aes(fill=Class))
+```
+
++ La classe des experts se distingue par des valeurs élevées de *duration*, *calories*, *water* et un faible pourcentage de graisse *fat*. 
++ La classe des hommes débutants / intermédiaires se distingue par des valeurs élevées de *weight*, *bmi* (et *height*).
++ La dernière classe a des valeurs plutôt faibles de *weight*, *duration*, *calories*, *water* et plutôt élevées de *fat*. 
+:::
+
+**Question :** Dans cette question et pour les suivantes, on se focalise sur la mesure d'agrégation de Ward. Ajustez une classification hiérarchique avec la mesure de Ward. Que représentent les hauteurs du dendrogramme dans ce cas ? 
+
+```{r}
+#| eval: false
+
+# A COMPLETER
+hward<-hclust(...)
+fviz_dend(hward,show_labels=FALSE)
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+    
+```{r}
+#| fig-width: 10
+#| fig-height: 4.5
+
+hward<-hclust(d,method="ward.D2")
+plot(hward,hang=-1,labels=FALSE,main="Mesure d'agrégation de Ward",xlab="",sub="",ylab="Hauteur")
+```
+
+Avec la fonction `fviz_dend()` :
+
+```{r}
+#| eval: false
+
+fviz_dend(hward,show_labels=FALSE,lwd=0.3,
+          main="Mesure d'agrégation de Ward",ylab="Hauteur")
+```
+:::
+
+**Question : ** Déterminez le nombre de classes à retenir avec l'indice de Calinski-Harabasz. Vous pouvez vous aider de la fonction `ìndex.G1()` de la librairie `clusterSim`. Tracez la classification obtenue sur le dendrogramme et sur le premier plan factoriel de l'ACP. 
+
+```{r}
+#| eval: false
+
+# A completer
+CH<-NULL
+Kmax<-20
+for (k in 2:Kmax){
+  CH<-c(CH,index.G1(x=..., cl=....))
+}
+daux<-data.frame(NbClust=2:Kmax,CH=CH)
+ggplot(daux,aes(x=NbClust,y=CH))+
+  geom_line()+
+  geom_point()
+
+ClustCH<-cutree(hward,k=....)
+fviz_dend(....)
+fviz_pca_ind(....)
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+CH<-NULL
+Kmax<-20
+for (k in 2:Kmax){
+  CH<-c(CH,index.G1(gym[,-c(1,8)],cutree(hward,k)))
+}
+daux<-data.frame(NbClust=2:Kmax,CH=CH)
+ggplot(daux,aes(x=NbClust,y=CH))+geom_line()+geom_point()
+```
+
+```{r}
+#| fig-width: 10
+#| fig-height: 4.5
+
+mycols<-c("#0072B2","#D55E00","#009E73","#CC79A7","#E69F00","#56B4E9","#F0E442","#000000")
+KCH<-which.max(CH)+1
+ClustCH<-cutree(hward,KCH)
+# hauteur de coupure : entre la (KCH-1)-ème et la KCH-ème plus grande hauteur
+hcut<-mean(rev(hward$height)[(KCH-1):KCH])
+fviz_dend(hward,show_labels=FALSE,k=KCH,k_colors=mycols[1:KCH],lwd=0.3,
+          main=paste0("Mesure de Ward - ",KCH," classes (critère CH)"),ylab="Hauteur")+
+  geom_hline(yintercept=hcut,linetype="dashed",color="grey40")
+```
+
+```{r}
+fviz_pca_ind(resacp,geom = c("point"),habillage=as.factor(ClustCH))
+```
+
+```{r}
+table(ClustCH,gym$level)
+table(ClustCH,gym$gender)
+```
+
+Le critère de Calinski-Harabasz sélectionne $K=3$ classes. On retrouve une classification très proche de celle obtenue avec le lien `complete` : les experts, les hommes débutants / intermédiaires et un groupe majoritairement féminin de débutants / intermédiaires.
+:::
+
+**Question :** Comparez la classification obtenue avec la méthode des Kmeans dans le TP4 et celle obtenue à la question précédente. 
+
+```{r}
+#| eval: false
+
+# A completer
+reskmeans<-kmeans(....)
+...
+
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+    
+```{r}
+set.seed(1234)
+K<-which.max(CH)+1
+reskmeans<-kmeans(gym[,-c(1,8)],K,nstart=10)
+table(reskmeans$cluster,cutree(hward,K))
+adjustedRandIndex(reskmeans$cluster,cutree(hward,K))
+
+clust1F<-paste("ClKm-",reskmeans$cluster,sep="")
+clust2F<-paste("ClCAH-",cutree(hward,K),sep="")
+mycolor <- viridis(2*K, alpha = 1, begin = 0, end = 1, option = "H")
+mycolor <- mycolor[sample(1:(2*K))]
+chordDiagram(table(clust1F,clust2F),grid.col=mycolor)
+```
+
+Les deux classifications en $K=3$ classes sont proches (ARI $\approx 0.8$) : la classe des experts est retrouvée par les deux méthodes ; les différences portent essentiellement sur la frontière entre les deux classes de débutants / intermédiaires.
+
+:::
+
+# DBSCAN 
+
+Dans cette partie, on considère les données simulées `chameleon_ds7` disponibles dans la librairie `seriation`. 
+
+```{r}
+library(seriation)
+data(Chameleon)
+ggplot(chameleon_ds7,aes(x=x,y=y))+
+  geom_point()
+```
+
+## DBSCAN à paramètres fixés
+
+**Question :** Dans un premier temps, utilisez l'algorithme DBSCAN avec les paramètres `minPts=25` et `eps= 15` à l'aide de la fonction `dbscan()` de la librairie `dbscan`. Quels sont les effectifs par classe ? Combien d'individus ne sont pas classés ?
+
+```{r}
+#| eval: false
+
+# A COMPLETER
+minPts<-25
+eps<-15
+res.db <- dbscan::dbscan(...)
+table(...)
+```
+
+```{r}
+#| eval: false
+
+fviz_cluster(res.db, chameleon_ds7, geom="point",ellipse="FALSE")+
+  theme(legend.position="none")+
+  xlab("")+
+  ylab("")+
+  ggtitle("Avec DBSCAN")
+```
+
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+
+```{r}
+minPts<-25
+eps<-15
+res.db <- dbscan::dbscan(chameleon_ds7,eps=eps,minPts=minPts)
+table(res.db$cluster)
+
+fviz_cluster(res.db, chameleon_ds7, geom="point",ellipse="FALSE")+
+  theme(legend.position="none")+
+  xlab("")+
+  ylab("")+
+  ggtitle("Avec DBSCAN")
+```
+:::
+
+
+## Influence des paramètres de DBSCAN
+
+**Question :** Pour étudier l'influence des paramètres `minPts` et `eps`, évaluez le nombre de classes obtenues et le nombre d'individus non classés pour différentes valeurs de ces paramètres. Faites varier minPts dans $\{5,10,15,20,25,30,35,40\}$ et eps dans $\{5,6,\ldots,20\}$.  
+
+```{r}
+#| eval: false
+minPts <- ...
+eps <- ...
+NBCluster <- matrix(0,nrow=length(minPts),ncol=length(eps))
+NBNonCl <-matrix(0,nrow=length(minPts),ncol=length(eps))
+for (i in 1:length(minPts)){
+  for (j in 1:length(eps)){
+    res<-dbscan::dbscan(chameleon_ds7, eps=eps[j], minPts=minPts[i])
+    NBCluster[i,j] <- ...
+    NBNonCl[i,j] <- ...
+  }
+}
+
+df<-data.frame(eps=rep(eps,each=length(minPts)),
+              minPts=as.factor(rep(minPts,length(eps))),
+              NBCluster=c(NBCluster),
+              NBNonCl=c(NBNonCl)*100/nrow(chameleon_ds7))
+
+ggplot(df,aes(x=eps,y=NBCluster,col=minPts))+
+  geom_point()+
+  geom_line()
+ggplot(df,aes(x=eps,y=NBNonCl,col=minPts))+
+  geom_point()+
+  geom_line()
+```
+
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+
+```{r}
+minPts <-seq(5,40,5)
+eps <-seq(5,20,1)
+NBCluster <- matrix(0,nrow=length(minPts),ncol=length(eps))
+NBNonCl <-matrix(0,nrow=length(minPts),ncol=length(eps))
+for (i in 1:length(minPts)){
+  for (j in 1:length(eps)){
+    res<-dbscan::dbscan(chameleon_ds7, eps=eps[j], minPts=minPts[i])
+    NBCluster[i,j] <- length(table(res$cluster))-1
+    NBNonCl[i,j] <- sum(res$cluster==0)
+  }
+}
+
+df<-data.frame(eps=rep(eps,each=length(minPts)),
+               minPts=as.factor(rep(minPts,length(eps))),
+               NBCluster=c(NBCluster),
+               NBNonCl=c(NBNonCl)*100/nrow(chameleon_ds7))
+
+ggplot(df,aes(x=eps,y=NBCluster,col=minPts))+
+  geom_point()+
+  geom_line()
+ggplot(df,aes(x=eps,y=NBNonCl,col=minPts))+
+  geom_point()+
+  geom_line()
+```
+:::
+
+**Question :** Pour une valeur de `minPts=30`, déterminez à l'aide de la question précédente la valeur de `eps` qui permet d'avoir un clustering en $9$ classes. Vérifiez ce clustering sur le nuage de points. 
+
+```{r}
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+```{r}
+eps30<-eps[which(NBCluster[6,]==9)]
+res.db <- dbscan::dbscan(chameleon_ds7,eps=eps30,minPts=30)
+table(res.db$cluster)
+fviz_cluster(res.db, chameleon_ds7, geom="point",ellipse="FALSE")+
+  theme(legend.position="none")+
+  xlab("")+ylab("")+ggtitle("Avec DBSCAN")
+```
+:::
+
+**Question :** Pour une valeur de `minPts=30`, tracez le graphe de distance kNN afin de choisir le paramètre `eps`. Vous pouvez utiliser la fonction `kNNdistplot()`. Qu'en pensez-vous ? Etudiez le clustering obtenu. 
+
+```{r}
+#| eval: false
+
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+
+```{r}
+dbscan::kNNdistplot(chameleon_ds7, k = 29)
+abline(h=17)
+res.db <- dbscan::dbscan(chameleon_ds7,eps=17,minPts=30)
+table(res.db$cluster)
+fviz_cluster(res.db, chameleon_ds7, geom="point",ellipse="FALSE")+
+  theme(legend.position="none")+
+  xlab("")+ylab("")+ggtitle("Avec DBSCAN")
+```
+:::
+
+
+## Comparaison avec Kmeans
+
+**Question :** Mettez en place une stratégie de classification de ces données avec les Kmeans. Comparez les résultats. Retrouvez les grandes caractéristiques de ces deux méthodes. 
+
+```{r}
+#| eval: false
+
+# A COMPLETER
+```
+
+:::{.callout-note custom-style="correction" appearance="simple" title="Correction"}
+
+Par l'algorithme des Kmeans
+
+```{r}
+Kmax<-20
+reskmeanscl<-matrix(0,nrow=nrow(chameleon_ds7),ncol=Kmax-1)
+Iintra<-NULL
+for (k in 2:Kmax){
+  resaux<-kmeans(chameleon_ds7,centers=k,nstart=10)
+  reskmeanscl[,k-1]<-resaux$cluster
+  Iintra<-c(Iintra,resaux$tot.withinss)
+}
+
+df<-data.frame(K=2:20,Iintra=Iintra)
+ggplot(df,aes(x=K,y=Iintra))+
+  geom_line()+
+  geom_point()+
+  xlab("Nombre de classes")+
+  ylab("Inertie intraclasse")
+```
+
+Résultat pour $K=7$ classes :
+
+```{r}
+ggplot(data.frame(chameleon_ds7,clust=as.factor(reskmeanscl[,6])),
+       aes(x=x,y=y,col=clust))+
+  geom_point()
+```
+
+
+```{r}
+resdb <- dbscan::dbscan(chameleon_ds7,eps=14,minPts=30)
+ggplot(data.frame(chameleon_ds7,clust=as.factor(resdb$cluster)),aes(x=x,y=y,col=clust))+geom_point()
+table(resdb$cluster,reskmeanscl[,6])
+adjustedRandIndex(resdb$cluster,reskmeanscl[,6])
+
+set.seed(1234)
+clust1F<-paste("Cl1-K",reskmeanscl[,6],sep="")
+clust2F<-paste("Cl2-K",resdb$cluster,sep="")
+
+Tab<-melt(table(clust1F,clust2F))
+ggplot(Tab,aes(y=value,axis1=clust1F,axis2=clust2F))+
+  geom_alluvium(aes(fill=clust1F))+
+  geom_stratum(width = 1/12)+   
+  geom_text(stat = "stratum", aes(label = after_stat(stratum)))+
+  theme(legend.position = "none")
+```
+:::
+
