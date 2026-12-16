@@ -508,7 +508,7 @@
     "href": "index.html",
     "title": "3MIC-Analyse de données",
     "section": "",
-    "text": "Cours d’Analyse de Données de 3MIC\n\n\n\nInitiation à R et à la rédaction avec Quarto\nStatistiques descriptives\n\n\nAnalyse unidimensionnelle\nAnalyse bidimensionnelle\nAnalyse en Composantes Principales (ACP)\n\n\nClustering\n\n\nIntroduction\nDissimilarité, distance et inertie\nKmeans et variantes\nDBSCAN\nClassification hiérarchique\n\nCorrection des TP\n\nTP1\nTP2\nTP3\nTP4"
+    "text": "Cours d’Analyse de Données de 3MIC\n\n\n\nInitiation à R et à la rédaction avec Quarto\nStatistiques descriptives\n\n\nAnalyse unidimensionnelle\nAnalyse bidimensionnelle\nAnalyse en Composantes Principales (ACP)\n\n\nClustering\n\n\nIntroduction\nDissimilarité, distance et inertie\nKmeans et variantes\nDBSCAN\nClassification hiérarchique\n\nCorrection des TP\n\nTP1\nTP2\nTP3\nTP4\nTP5"
   },
   {
     "objectID": "ExempleQuarto.html",
