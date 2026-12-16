@@ -27,3 +27,4 @@ Correction des TP
 -   [TP2](2627-TP2-StatDescriptive-Correction.html)
 -   [TP3](2627-TP3-ACP-Correction.html)
 -   [TP4](2627-TP4-Kmeans-Correction.html)
+-   [TP5](2627-TP5-CAH-DBSCAN-Correction.html)
